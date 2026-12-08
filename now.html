@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Now — Austin Preston</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <a class="wordmark" href="/">Austin Preston</a>
+      <div class="nav-links">
+        <a href="/builds">Builds</a>
+        <a href="/notes">Notes</a>
+        <a href="/now" aria-current="page">Now</a>
+      </div>
+    </nav>
+
+    <main id="human-view">
+      <h1>Now</h1>
+      <p class="lead" id="now-updated"></p>
+
+      <h2>Current Focus</h2>
+      <ul class="prose-list" id="now-focus"></ul>
+
+      <h2>Reading</h2>
+      <ul class="prose-list" id="now-reading"></ul>
+
+      <h2>Availability</h2>
+      <p id="now-availability"></p>
+    </main>
+
+    <pre id="machine-view"></pre>
+
+    <footer>
+      <div class="footer-links" id="footer-links"></div>
+      <button class="mode-toggle" id="mode-toggle" type="button">view: human</button>
+    </footer>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
