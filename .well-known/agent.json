@@ -1,0 +1,12 @@
+{
+  "name": "Austin Preston",
+  "description": "Personal operating system, builds, writing, and live MCP server for Austin Preston.",
+  "url": "https://austinpreston.si",
+  "version": "2.0.0",
+  "capabilities": {
+    "content_negotiation": ["text/html", "text/markdown", "application/json"],
+    "mcp_endpoint": "https://austinpreston.si/api/mcp",
+    "llms_txt": "https://austinpreston.si/llms.txt"
+  },
+  "routes": ["/", "/builds", "/notes", "/now"]
+}
