@@ -1,0 +1,14 @@
+{
+  "owner": "Austin Preston",
+  "updated": "2026-12-08",
+  "projects": [
+    {
+      "name": "austinpreston.si",
+      "description": "API-first personal website and machine-readable developer profile.",
+      "url": "https://austinpreston.si",
+      "repo": "https://github.com/austinpreston/austinpreston.si",
+      "tags": ["API", "Cloudflare Pages", "JSON", "llms.txt"],
+      "status": "active"
+    }
+  ]
+}
