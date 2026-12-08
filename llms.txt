@@ -1,0 +1,13 @@
+# Austin Preston
+
+> Personal portfolio and machine-readable developer API for Austin Preston.
+
+## Core Endpoints
+- [Profile JSON](https://austinpreston.si/api/profile.json): Structured identity, bio, contact details, and verified social handles.
+- [Projects JSON](https://austinpreston.si/api/projects.json): Current and past software projects in structured JSON format.
+
+## Verified Profiles
+- Website: https://austinpreston.si
+- Email: contact@austinpreston.si
+- GitHub: https://github.com/austinpreston
+- LinkedIn: https://www.linkedin.com/in/austintpreston
