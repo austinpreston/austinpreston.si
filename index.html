@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Austin Preston</title>
-  <meta name="description" content="Austin Preston — Software Engineer & Builder. Human portfolio, JSON API, and remote MCP server." />
+  <meta name="description" content="Austin Preston — Designing software systems where human intuition and autonomous agents share the same substrate." />
+  <link rel="stylesheet" href="/assets/style.css" />
   <link rel="me" href="https://github.com/austinpreston" />
   <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
   <script type="application/ld+json">
@@ -14,57 +15,47 @@
     "name": "Austin Preston",
     "url": "https://austinpreston.si",
     "email": "mailto:contact@austinpreston.si",
-    "jobTitle": "Software Engineer & Builder",
     "sameAs": [
       "https://github.com/austinpreston",
       "https://www.linkedin.com/in/austintpreston"
     ]
   }
   </script>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: #0d1117;
-      color: #e6edf3;
-      max-width: 680px;
-      margin: 4rem auto;
-      padding: 0 1.5rem;
-      line-height: 1.6;
-    }
-    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
-    .subtitle { color: #8b949e; margin-top: 0; margin-bottom: 2rem; }
-    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8b949e; margin-top: 2.25rem; }
-    ul { list-style: none; padding: 0; }
-    li { margin: 0.5rem 0; }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .badge { color: #7ee787; font-size: 0.85rem; }
-  </style>
 </head>
 <body>
-  <header>
-    <h1>Austin Preston</h1>
-    <p class="subtitle">Software Engineer &amp; Builder</p>
-  </header>
+  <div class="shell">
+    <nav>
+      <a class="wordmark" href="/">Austin Preston</a>
+      <div class="nav-links">
+        <a href="/builds">Builds</a>
+        <a href="/notes">Notes</a>
+        <a href="/now">Now</a>
+      </div>
+    </nav>
 
-  <main>
-    <p>Welcome to my corner of the web. This site works both as a minimalist human hub and a machine-readable API for AI agents.</p>
+    <main id="human-view">
+      <h1 id="thesis">Designing software systems where human intuition and autonomous agents share the same substrate.</h1>
+      <p class="lead" id="bio"></p>
 
-    <h2>API &amp; Agent Endpoints <span class="badge">[JSON / MCP / LLM]</span></h2>
-    <ul>
-      <li>GET <a href="/api/profile.json">/api/profile.json</a> — Identity, bio &amp; links</li>
-      <li>GET <a href="/api/projects.json">/api/projects.json</a> — Active &amp; past builds</li>
-      <li>POST <a href="/api/mcp">/api/mcp</a> — Remote Model Context Protocol server</li>
-      <li>GET <a href="/llms.txt">/llms.txt</a> — Plain-text context for AI crawlers</li>
-    </ul>
+      <div class="pulse-banner">
+        <span class="dot"></span>
+        <span id="availability"></span>
+      </div>
 
-    <h2>Connect</h2>
-    <ul>
-      <li>Email: <a href="mailto:contact@austinpreston.si">contact@austinpreston.si</a></li>
-      <li>GitHub: <a href="https://github.com/austinpreston" rel="me">github.com/austinpreston</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/austintpreston" rel="me">linkedin.com/in/austintpreston</a></li>
-    </ul>
-  </main>
+      <h2>Selected Builds</h2>
+      <div class="card-list" id="home-builds"></div>
+
+      <h2>Recent Notes</h2>
+      <div class="card-list" id="home-notes"></div>
+    </main>
+
+    <pre id="machine-view"></pre>
+
+    <footer>
+      <div class="footer-links" id="footer-links"></div>
+      <button class="mode-toggle" id="mode-toggle" type="button">view: human</button>
+    </footer>
+  </div>
+  <script src="/assets/app.js"></script>
 </body>
 </html>
