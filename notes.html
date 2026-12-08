@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes — Austin Preston</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <a class="wordmark" href="/">Austin Preston</a>
+      <div class="nav-links">
+        <a href="/builds">Builds</a>
+        <a href="/notes" aria-current="page">Notes</a>
+        <a href="/now">Now</a>
+      </div>
+    </nav>
+
+    <main id="human-view">
+      <h1>Notes</h1>
+      <p class="lead">Thinking in public on systems, AI-native interfaces, and software craft.</p>
+      <div class="card-list" id="notes-list"></div>
+    </main>
+
+    <pre id="machine-view"></pre>
+
+    <footer>
+      <div class="footer-links" id="footer-links"></div>
+      <button class="mode-toggle" id="mode-toggle" type="button">view: human</button>
+    </footer>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
