@@ -1,0 +1,74 @@
+{
+  "identity": {
+    "name": "Austin Preston",
+    "handle": "austinpreston",
+    "domain": "https://austinpreston.si",
+    "email": "contact@austinpreston.si",
+    "thesis": "Designing software systems where human intuition and autonomous agents share the same underlying substrate.",
+    "bio": "I build products, edge infrastructure, and AI-native tools. My work sits at the intersection of crisp user experience, resilient systems architecture, and machine-readable software.",
+    "location": "North America",
+    "availability": {
+      "status": "selective",
+      "summary": "Building independent products; open to high-leverage advisory and founding engineering conversations.",
+      "open_to": ["advisory", "product_partnerships", "staff_founding_roles"]
+    },
+    "links": {
+      "github": "https://github.com/austinpreston",
+      "linkedin": "https://www.linkedin.com/in/austintpreston"
+    }
+  },
+  "now": {
+    "updated": "2026-12-08",
+    "focus": [
+      "Architecting austinpreston.si as an ambient, content-negotiated personal OS on Cloudflare's edge.",
+      "Exploring Model Context Protocol (MCP) patterns that eliminate glue code between web apps and personal AI agents.",
+      "Refining zero-dependency frontend systems that load in under 50ms globally."
+    ],
+    "reading": [
+      "Thinking in Systems — Donella Meadows",
+      "The Timeless Way of Building — Christopher Alexander"
+    ]
+  },
+  "builds": [
+    {
+      "slug": "austinpreston-os",
+      "title": "austinpreston.si",
+      "category": "system",
+      "status": "live",
+      "year": "2026",
+      "tagline": "Content-negotiated personal operating system and live MCP node.",
+      "summary": "A dual-interface web architecture serving editorial HTML to humans and structured Markdown/JSON to agents from identical URLs via Cloudflare edge middleware.",
+      "stack": ["Cloudflare Pages", "Edge Middleware", "MCP", "JSON-LD"],
+      "url": "https://austinpreston.si",
+      "repo": "https://github.com/austinpreston/austinpreston.si"
+    },
+    {
+      "slug": "edge-agent-gateway",
+      "title": "Edge Agent Gateway",
+      "category": "product",
+      "status": "building",
+      "year": "2026",
+      "tagline": "Zero-config capability discovery and tool routing for web domains.",
+      "summary": "Turns standard web endpoints into verifiable, rate-limited MCP tools without maintaining separate backend infrastructure.",
+      "stack": ["TypeScript", "Cloudflare Workers", "JSON-RPC 2.0"],
+      "url": "https://austinpreston.si/builds",
+      "repo": "https://github.com/austinpreston"
+    }
+  ],
+  "notes": [
+    {
+      "slug": "ambient-software",
+      "title": "Software Shouldn't Advertise Its Plumbing",
+      "date": "2026-12-08",
+      "summary": "Why the next generation of web software hides protocol complexity from humans while exposing native semantics to agents.",
+      "body": "When a human visits a site, seeing badges for JSON endpoints and protocol specs breaks immersion. True AI-native software handles negotiation in the HTTP handshake—serving calm, tactile typography to people and deterministic data structures to machines from the exact same URL."
+    },
+    {
+      "slug": "single-source-identity",
+      "title": "One Data Model, Zero Contradictions",
+      "date": "2026-11-24",
+      "summary": "Eliminating drift between what your website says, what your API returns, and what AI assistants tell people about you.",
+      "body": "Most personal sites treat machine readability as an afterthought, creating stale bio files that contradict the homepage. Driving every surface—HTML, Markdown, JSON-LD, and MCP tools—from a single edge-cached store guarantees coherence."
+    }
+  ]
+}
