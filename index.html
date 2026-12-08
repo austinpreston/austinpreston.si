@@ -4,9 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Austin Preston</title>
-  <meta name="description" content="Austin Preston — Software Engineer & Builder. Human portfolio and machine-readable API." />
+  <meta name="description" content="Austin Preston — Software Engineer & Builder. Human portfolio, JSON API, and remote MCP server." />
   <link rel="me" href="https://github.com/austinpreston" />
   <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Austin Preston",
+    "url": "https://austinpreston.si",
+    "email": "mailto:contact@austinpreston.si",
+    "jobTitle": "Software Engineer & Builder",
+    "sameAs": [
+      "https://github.com/austinpreston",
+      "https://www.linkedin.com/in/austintpreston"
+    ]
+  }
+  </script>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -35,13 +49,14 @@
   </header>
 
   <main>
-    <p>Welcome to my corner of the web. This site works both as a minimalist human hub and a structured, machine-readable API.</p>
+    <p>Welcome to my corner of the web. This site works both as a minimalist human hub and a machine-readable API for AI agents.</p>
 
-    <h2>API Endpoints <span class="badge">[JSON / LLM]</span></h2>
+    <h2>API &amp; Agent Endpoints <span class="badge">[JSON / MCP / LLM]</span></h2>
     <ul>
       <li>GET <a href="/api/profile.json">/api/profile.json</a> — Identity, bio &amp; links</li>
       <li>GET <a href="/api/projects.json">/api/projects.json</a> — Active &amp; past builds</li>
-      <li>GET <a href="/llms.txt">/llms.txt</a> — Plain-text context for AI agents</li>
+      <li>POST <a href="/api/mcp">/api/mcp</a> — Remote Model Context Protocol server</li>
+      <li>GET <a href="/llms.txt">/llms.txt</a> — Plain-text context for AI crawlers</li>
     </ul>
 
     <h2>Connect</h2>
