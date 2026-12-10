@@ -4,13 +4,13 @@
     "handle": "austinpreston",
     "domain": "https://austinpreston.si",
     "email": "contact@austinpreston.si",
-    "thesis": "Designing software systems where human intuition and autonomous agents share the same underlying substrate.",
-    "bio": "I build products, edge infrastructure, and AI-native tools. My work sits at the intersection of crisp user experience, resilient systems architecture, and machine-readable software.",
-    "location": "North America",
+    "thesis": "Intelligence is not disembodied text. Building computational systems rooted in cognitive science and physical intelligence.",
+    "bio": "Background in cognitive science, currently studying computer science. I explore how biological principles of perception, action, and spatial reasoning translate into embodied AI and physical-world software.",
+    "location": "Switzerland",
     "availability": {
-      "status": "selective",
-      "summary": "Building independent products; open to high-leverage advisory and founding engineering conversations.",
-      "open_to": ["advisory", "product_partnerships", "staff_founding_roles"]
+      "status": "open",
+      "summary": "Studying computer science; open to research collaborations, physical AI engineering roles, and conversations on embodied cognition.",
+      "open_to": ["research_collaboration", "physical_ai_engineering", "founding_roles"]
     },
     "links": {
       "github": "https://github.com/austinpreston",
@@ -18,15 +18,16 @@
     }
   },
   "now": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-10",
     "focus": [
-      "Architecting austinpreston.si as an ambient, content-negotiated personal OS on Cloudflare's edge.",
-      "Exploring Model Context Protocol (MCP) patterns that eliminate glue code between web apps and personal AI agents.",
-      "Refining zero-dependency frontend systems that load in under 50ms globally."
+      "Bridging cognitive science models of perception-action loops with modern computer science architectures.",
+      "Investigating physical intelligence: world models, spatial reasoning, and how AI systems ground symbols in real-world physics.",
+      "Architecting austinpreston.si as a dual-substrate interface—human editorial typography on the surface, deterministic machine protocols underneath."
     ],
     "reading": [
-      "Thinking in Systems — Donella Meadows",
-      "The Timeless Way of Building — Christopher Alexander"
+      "The Ecological Approach to Visual Perception — James J. Gibson",
+      "How the Body Shapes the Mind — Shaun Gallagher",
+      "Vehicles: Experiments in Synthetic Psychology — Valentino Braitenberg"
     ]
   },
   "builds": [
@@ -36,39 +37,39 @@
       "category": "system",
       "status": "live",
       "year": "2026",
-      "tagline": "Content-negotiated personal operating system and live MCP node.",
-      "summary": "A dual-interface web architecture serving editorial HTML to humans and structured Markdown/JSON to agents from identical URLs via Cloudflare edge middleware.",
-      "stack": ["Cloudflare Pages", "Edge Middleware", "MCP", "JSON-LD"],
+      "tagline": "A dual-substrate personal operating system for human minds and autonomous agents.",
+      "summary": "Designed around ecological interface principles: serves calm, high-affordance typography to human visitors while negotiating deterministic Markdown, JSON, and MCP tool calls for AI agents from the exact same URLs.",
+      "stack": ["Edge Workers", "Content Negotiation", "MCP", "JSON-LD"],
       "url": "https://austinpreston.si",
       "repo": "https://github.com/austinpreston/austinpreston.si"
     },
     {
-      "slug": "edge-agent-gateway",
-      "title": "Edge Agent Gateway",
-      "category": "product",
+      "slug": "embodied-perception-lab",
+      "title": "Sensorimotor & World Model Experiments",
+      "category": "experiment",
       "status": "building",
       "year": "2026",
-      "tagline": "Zero-config capability discovery and tool routing for web domains.",
-      "summary": "Turns standard web endpoints into verifiable, rate-limited MCP tools without maintaining separate backend infrastructure.",
-      "stack": ["TypeScript", "Cloudflare Workers", "JSON-RPC 2.0"],
+      "tagline": "Exploring grounded spatial representations and low-latency control loops.",
+      "summary": "Applying cognitive science frameworks (affordances, active inference, and predictive coding) to simulated and physical environments where agents must act under real-world uncertainty.",
+      "stack": ["Python", "PyTorch", "Computer Vision", "Control Systems"],
       "url": "https://austinpreston.si/builds",
       "repo": "https://github.com/austinpreston"
     }
   ],
   "notes": [
     {
-      "slug": "ambient-software",
-      "title": "Software Shouldn't Advertise Its Plumbing",
-      "date": "2026-12-08",
-      "summary": "Why the next generation of web software hides protocol complexity from humans while exposing native semantics to agents.",
-      "body": "When a human visits a site, seeing badges for JSON endpoints and protocol specs breaks immersion. True AI-native software handles negotiation in the HTTP handshake—serving calm, tactile typography to people and deterministic data structures to machines from the exact same URL."
+      "slug": "beyond-disembodied-tokens",
+      "title": "Why Physical Intelligence Needs Cognitive Science",
+      "date": "2026-12-10",
+      "summary": "Scaling language models predicts the next word, but physical intelligence requires predicting the consequences of action in a three-dimensional world.",
+      "body": "In cognitive science, Moravec's paradox has been obvious for decades: abstract reasoning is computationally cheap, while sensorimotor control is extraordinarily hard. Moving into computer science with a focus on physical AI, the central challenge isn't just bigger models—it's grounding representations in physics, affordances, and closed perception-action loops."
     },
     {
-      "slug": "single-source-identity",
-      "title": "One Data Model, Zero Contradictions",
-      "date": "2026-11-24",
-      "summary": "Eliminating drift between what your website says, what your API returns, and what AI assistants tell people about you.",
-      "body": "Most personal sites treat machine readability as an afterthought, creating stale bio files that contradict the homepage. Driving every surface—HTML, Markdown, JSON-LD, and MCP tools—from a single edge-cached store guarantees coherence."
+      "slug": "ecological-interfaces",
+      "title": "Affordances for Humans, Semantics for Machines",
+      "date": "2026-12-08",
+      "summary": "Designing software by applying J.J. Gibson's theory of affordances to dual human-agent systems.",
+      "body": "Humans perceive environments through affordances—what an interface invites you to do visually and spatially. Autonomous agents perceive environments through structured semantics and protocols. A well-engineered system shouldn't force humans to read machine plumbing, nor force machines to scrape visual layout."
     }
   ]
 }
