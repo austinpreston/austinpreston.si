@@ -1,16 +1,35 @@
 {
   "name": "Austin Preston",
-  "description": "Cognitive science to computer science; embodied AI and physical intelligence. Personal site with Markdown, JSON, and MCP access to the same content.",
+  "description": "Builder driven by curiosity and aimed at impact; computer science after cognitive science; interests in physical AI and embodied intelligence. Personal site with Markdown, JSON, MCP, and a grounded Q&A endpoint over the same content.",
   "url": "https://austinpreston.si",
   "version": "3.0.0",
   "capabilities": {
-    "content_negotiation": ["text/html", "text/markdown", "application/json"],
-    "format_param": ["md", "json"],
+    "content_negotiation": [
+      "text/html",
+      "text/markdown",
+      "application/json"
+    ],
+    "format_param": [
+      "md",
+      "json"
+    ],
     "mcp_endpoint": "https://austinpreston.si/api/mcp",
-    "mcp_tools": ["get_profile", "search_builds", "read_notes", "get_now"],
-    "llms_txt": "https://austinpreston.si/llms.txt"
+    "mcp_tools": [
+      "get_profile",
+      "search_builds",
+      "read_notes",
+      "get_now",
+      "ask"
+    ],
+    "llms_txt": "https://austinpreston.si/llms.txt",
+    "ask_endpoint": "https://austinpreston.si/api/ask"
   },
-  "routes": ["/", "/builds", "/notes", "/now"],
+  "routes": [
+    "/",
+    "/builds",
+    "/notes",
+    "/now"
+  ],
   "links": {
     "github": "https://github.com/austinpreston",
     "linkedin": "https://www.linkedin.com/in/austintpreston",

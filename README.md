@@ -1,6 +1,6 @@
 # austinpreston.si
 
-Personal site of **Austin Preston**: cognitive science to computer science, working on embodied AI and physical intelligence (perception-action loops, spatial reasoning, world models, ecological interfaces).
+Personal site of **Austin Preston**: impact driven by curiosity, building the future through technology. Studying computer science after cognitive science; interests include physical AI, embodied intelligence, and world models.
 
 One data file (`public/_data/site.json`) drives everything: editorial HTML for people, plus Markdown, JSON, `llms.txt`, an agent card, and an MCP server for agents, all from the same URLs.
 
@@ -37,7 +37,11 @@ The footer's `view: human` toggle fetches the page's Markdown on demand.
 
 ## MCP
 
-`POST /api/mcp` (JSON-RPC 2.0): `get_profile`, `search_builds`, `read_notes`, `get_now`.
+`POST /api/mcp` (JSON-RPC 2.0): `get_profile`, `search_builds`, `read_notes`, `get_now`, `ask`.
+
+## Ask
+
+`POST /api/ask` with `{"question": "..."}` embeds `site.json` with Workers AI (`bge-base-en-v1.5`), retrieves the closest passages, and answers from them with sources. It needs the `AI` binding in `wrangler.jsonc` and falls back to retrieval-only if the chat model is unavailable. Consider a Cloudflare rate-limiting rule on `/api/ask`.
 
 ## Editing
 

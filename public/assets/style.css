@@ -55,3 +55,11 @@ footer { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--r
 .mode-toggle { background: none; border: 0; padding: 0.25rem 0; font: 0.8rem var(--mono); color: var(--muted); cursor: pointer; }
 .mode-toggle:hover { color: var(--text); text-decoration: underline; }
 @media (max-width: 30rem) { nav { margin-bottom: 3rem; } .nav-links { gap: 1rem; } }
+
+.interests { color: var(--muted); margin: 0.5rem 0 0; }
+.ask label { display: block; margin-bottom: 0.6rem; }
+.ask-row { display: flex; gap: 0.5rem; }
+.ask-row input { flex: 1; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; }
+.ask-row input:hover { border-color: var(--muted); }
+#ask-out { margin-top: 1rem; max-width: 38rem; }
+#ask-out p { margin: 0 0 0.6rem; }

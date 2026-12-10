@@ -4,20 +4,31 @@
     "handle": "austinpreston",
     "domain": "https://austinpreston.si",
     "email": "contact@austinpreston.si",
-    "thesis": "Intelligence is not disembodied text. Building computational systems rooted in cognitive science and physical intelligence.",
-    "description": "Austin Preston studies computer science after a cognitive science background, working on embodied AI, perception-action loops, spatial reasoning, and world models.",
-    "bio": "I came to computer science from cognitive science, and I work on the problem that connects them: how perception, action, and spatial reasoning produce intelligence in a body, and how to build that into machines. My focus is embodied AI and physical intelligence: sensorimotor loops, world models, and systems that act under real-world uncertainty.",
+    "thesis": "Impact driven by curiosity. Building the future through technology.",
+    "description": "Austin Preston is a builder driven by curiosity and aimed at impact, studying computer science after a cognitive science background. Interests include physical AI, embodied intelligence, and world models.",
+    "bio": "I'm driven by curiosity and by wanting my work to matter. I'm studying computer science after starting in cognitive science, and I build things to find out how they work and what they could change. The questions pulling at me right now are about physical AI: how machines perceive, move, and reason about the world.",
     "location": "Switzerland",
-    "focus_areas": ["embodied AI", "perception-action loops", "spatial reasoning", "world models", "ecological interfaces"],
     "availability": {
       "status": "open",
       "summary": "Studying computer science. Open to research collaborations, physical AI engineering work, and founding conversations.",
-      "open_to": ["research_collaboration", "physical_ai_engineering", "founding_conversations"]
+      "open_to": [
+        "research_collaboration",
+        "physical_ai_engineering",
+        "founding_conversations"
+      ]
     },
     "links": {
       "github": "https://github.com/austinpreston",
       "linkedin": "https://www.linkedin.com/in/austintpreston"
-    }
+    },
+    "interests": [
+      "cognitive science",
+      "physical AI",
+      "embodied intelligence",
+      "world models",
+      "spatial reasoning",
+      "ecological interfaces"
+    ]
   },
   "now": {
     "updated": "2026-12-09",
@@ -27,9 +38,21 @@
       "Building austinpreston.si as an ecological interface: one URL that gives people affordances and gives agents deterministic semantics."
     ],
     "reading": [
-      { "title": "The Ecological Approach to Visual Perception", "author": "James J. Gibson", "why": "Perception as picking up what the environment offers for action." },
-      { "title": "How the Body Shapes the Mind", "author": "Shaun Gallagher", "why": "What a body contributes to cognition before any reasoning starts." },
-      { "title": "Vehicles: Experiments in Synthetic Psychology", "author": "Valentino Braitenberg", "why": "How little machinery it takes for behavior to look like intention." }
+      {
+        "title": "The Ecological Approach to Visual Perception",
+        "author": "James J. Gibson",
+        "why": "Perception as picking up what the environment offers for action."
+      },
+      {
+        "title": "How the Body Shapes the Mind",
+        "author": "Shaun Gallagher",
+        "why": "What a body contributes to cognition before any reasoning starts."
+      },
+      {
+        "title": "Vehicles: Experiments in Synthetic Psychology",
+        "author": "Valentino Braitenberg",
+        "why": "How little machinery it takes for behavior to look like intention."
+      }
     ]
   },
   "builds": [
@@ -41,7 +64,12 @@
       "year": "2026",
       "tagline": "An ecological interface for people and agents, from one source of truth.",
       "summary": "People get calm, readable pages that make their next action obvious. Agents get Markdown, JSON, and MCP tools from the same URLs. Both read one data file, so the two views cannot drift apart.",
-      "stack": ["Cloudflare Workers", "Content negotiation", "MCP", "JSON-LD"],
+      "stack": [
+        "Cloudflare Workers",
+        "Content negotiation",
+        "MCP",
+        "JSON-LD"
+      ],
       "url": "https://austinpreston.si",
       "repo": "https://github.com/austinpreston/austinpreston.si"
     },
@@ -53,7 +81,12 @@
       "year": "2026",
       "tagline": "Grounded spatial representations and tight perception-action loops.",
       "summary": "Testing ideas from cognitive science (affordances, predictive coding, active inference) in simulated and physical environments where an agent must act with incomplete information.",
-      "stack": ["Python", "PyTorch", "Computer vision", "Control systems"],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Computer vision",
+        "Control systems"
+      ],
       "url": "https://austinpreston.si/builds",
       "repo": "https://github.com/austinpreston"
     }

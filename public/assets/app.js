@@ -26,6 +26,7 @@
       $("thesis").textContent = identity.thesis;
       $("bio").textContent = identity.bio;
       $("availability").textContent = identity.availability.summary;
+      $("interests").textContent = identity.interests.slice(0, -1).join(", ") + ", and " + identity.interests.at(-1);
       $("home-builds").innerHTML = builds.map((b) => buildEntry(b, false)).join("");
       $("home-notes").innerHTML = notes.slice(0, 2).map((n) => `
         <article class="entry">
@@ -66,6 +67,27 @@
         `<li><em>${esc(r.title)}</em>, ${esc(r.author)}. ${esc(r.why)}</li>`).join("");
       $("now-availability").textContent = identity.availability.summary;
     }
+  }
+
+  // Ask this site: retrieval + generation over site.json, served by /api/ask.
+  const askForm = $("ask-form");
+  if (askForm) {
+    askForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = $("ask-input").value.trim();
+      const out = $("ask-out");
+      if (!q) return;
+      out.textContent = "Thinking…";
+      try {
+        const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || res.status);
+        out.innerHTML = (d.answer ? `<p>${esc(d.answer)}</p>` : "<p>Closest matches on this site:</p>") +
+          `<p class="meta">Sources: ${d.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(", ")}</p>`;
+      } catch (err) {
+        out.textContent = "Ask is unavailable right now. The pages above have the same content.";
+      }
+    });
   }
 
   // Footer toggle: shows this page's Markdown, fetched on demand through content negotiation.

@@ -1,8 +1,8 @@
 # Austin Preston
 
-> Intelligence is not disembodied text. Building computational systems rooted in cognitive science and physical intelligence.
+> Impact driven by curiosity. Building the future through technology.
 
-Austin Preston came to computer science from cognitive science. His focus is embodied AI and physical intelligence: perception-action loops, spatial reasoning, world models, and ecological interfaces. He is open to research collaborations, physical AI engineering work, and founding conversations.
+Austin Preston is a builder driven by curiosity and aimed at impact, studying computer science after a cognitive science background. His interests include physical AI, embodied intelligence, world models, and spatial reasoning. He is open to research collaborations, physical AI engineering work, and founding conversations.
 
 Every page supports content negotiation: send `Accept: text/markdown` or `Accept: application/json`, or add `?format=md` or `?format=json`.
 
@@ -13,7 +13,8 @@ Every page supports content negotiation: send `Accept: text/markdown` or `Accept
 - [Now](https://austinpreston.si/now): Current focus, reading (Gibson, Gallagher, Braitenberg), availability.
 
 ## Agent protocol
-- [MCP server](https://austinpreston.si/api/mcp): JSON-RPC 2.0 over HTTP with `get_profile`, `search_builds`, `read_notes`, `get_now`.
+- [MCP server](https://austinpreston.si/api/mcp): JSON-RPC 2.0 over HTTP with `get_profile`, `search_builds`, `read_notes`, `get_now`, `ask`.
+- [Ask endpoint](https://austinpreston.si/api/ask): POST `{"question": "..."}` for a sourced answer from this site's content.
 - [Agent card](https://austinpreston.si/.well-known/agent.json): Capability manifest.
 
 ## Contact
