@@ -1,115 +1,80 @@
+// Single Worker: content negotiation, MCP server, and ambient discovery headers.
+// All content comes from public/_data/site.json.
+
+const ROUTES = ["/", "/builds", "/notes", "/now"];
+const VERSION = "3.0.0";
+const TOOLS = ["get_profile", "search_builds", "read_notes", "get_now"];
+const DISCOVERY = [
+  '</llms.txt>; rel="llms-txt"',
+  '</.well-known/agent.json>; rel="agent-card"',
+  '</api/mcp>; rel="mcp-server"'
+].join(", ");
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept"
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
 
-    const discoveryLinks = [
-      '</llms.txt>; rel="llms-txt"',
-      '</.well-known/agent.json>; rel="agent-card"',
-      '</api/mcp>; rel="mcp-server"'
-    ].join(", ");
+    if (path === "/api/mcp") return handleMcp(request, env, url);
 
-    // 1. Remote MCP Server (/api/mcp)
-    if (path === "/api/mcp") {
-      return handleMcp(request, env, url);
-    }
-
-    // 2. Content negotiation on main pages
-    const accept = (request.headers.get("Accept") || "").toLowerCase();
-    const formatParam = (url.searchParams.get("format") || "").toLowerCase();
-    const wantsJson =
-      formatParam === "json" ||
-      (accept.includes("application/json") && !accept.includes("text/html"));
-    const wantsMarkdown =
-      formatParam === "md" ||
-      formatParam === "markdown" ||
-      (accept.includes("text/markdown") && !accept.includes("text/html"));
-
-    if ((wantsJson || wantsMarkdown) && ["/", "/builds", "/notes", "/now"].includes(path)) {
-      const site = await getSiteData(env, url.origin);
-      const slice = resolveRouteSlice(path, site);
-
-      if (wantsJson) {
-        return new Response(JSON.stringify(slice.json, null, 2), {
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-            "Link": discoveryLinks,
-            "Vary": "Accept",
-            "Access-Control-Allow-Origin": "*"
-          }
+    if (ROUTES.includes(path) && (request.method === "GET" || request.method === "HEAD")) {
+      const format = negotiate(request, url);
+      if (format) {
+        const site = await getSite(env, url.origin);
+        const slice = routeSlice(path, site);
+        const body = format === "json" ? JSON.stringify(slice.json, null, 2) : slice.markdown;
+        const type = format === "json" ? "application/json" : "text/markdown";
+        return new Response(request.method === "HEAD" ? null : body, {
+          headers: { "Content-Type": `${type}; charset=utf-8`, Link: DISCOVERY, Vary: "Accept", ...CORS }
         });
       }
-
-      return new Response(slice.markdown, {
-        headers: {
-          "Content-Type": "text/markdown; charset=utf-8",
-          "Link": discoveryLinks,
-          "Vary": "Accept",
-          "Access-Control-Allow-Origin": "*"
-        }
-      });
     }
 
-    // 3. Static asset / HTML response with ambient Link discovery headers
-    const assetRes = await env.ASSETS.fetch(request);
-    const headers = new Headers(assetRes.headers);
-    headers.set("Link", discoveryLinks);
-    headers.set("Vary", "Accept");
-
-    return new Response(assetRes.body, {
-      status: assetRes.status,
-      statusText: assetRes.statusText,
-      headers
-    });
+    const res = await env.ASSETS.fetch(request);
+    const headers = new Headers(res.headers);
+    if (ROUTES.includes(path)) {
+      headers.set("Link", DISCOVERY);
+      headers.set("Vary", "Accept");
+    }
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
 };
 
-async function getSiteData(env, origin) {
+function negotiate(request, url) {
+  const param = (url.searchParams.get("format") || "").toLowerCase();
+  if (param === "json") return "json";
+  if (param === "md" || param === "markdown") return "markdown";
+  const accept = (request.headers.get("Accept") || "").toLowerCase();
+  if (accept.includes("text/html")) return null;
+  if (accept.includes("application/json")) return "json";
+  if (accept.includes("text/markdown")) return "markdown";
+  return null;
+}
+
+async function getSite(env, origin) {
   const res = await env.ASSETS.fetch(new URL("/_data/site.json", origin));
   return res.json();
 }
 
-function resolveRouteSlice(path, site) {
-  const { identity, now, builds, notes } = site;
+const readingLine = (r) => `- *${r.title}*, ${r.author}. ${r.why}`;
+const contact = (i) => [`- Email: ${i.email}`, `- GitHub: ${i.links.github}`, `- LinkedIn: ${i.links.linkedin}`];
 
-  if (path === "/") {
-    return {
-      json: { identity, now, featured_builds: builds, recent_notes: notes.slice(0, 2) },
-      markdown: [
-        `# ${identity.name}`,
-        `> ${identity.thesis}`,
-        ``,
-        `${identity.bio}`,
-        ``,
-        `## Availability`,
-        `${identity.availability.summary}`,
-        ``,
-        `## Current Focus (${now.updated})`,
-        ...now.focus.map((item) => `- ${item}`),
-        ``,
-        `## Selected Builds`,
-        ...builds.map((b) => `- **${b.title}** (${b.status}): ${b.tagline} — ${b.url}`),
-        ``,
-        `## Connect`,
-        `- Email: ${identity.email}`,
-        `- GitHub: ${identity.links.github}`,
-        `- LinkedIn: ${identity.links.linkedin}`
-      ].join("\n")
-    };
-  }
+function routeSlice(path, site) {
+  const { identity: i, now, builds, notes } = site;
 
   if (path === "/builds") {
     return {
-      json: { owner: identity.name, builds },
+      json: { owner: i.name, builds },
       markdown: [
-        `# Builds — ${identity.name}`,
-        ``,
+        `# Selected Work: ${i.name}`, ``,
         ...builds.flatMap((b) => [
-          `## ${b.title} [${b.category} · ${b.status}]`,
-          `${b.summary}`,
-          `- Stack: ${b.stack.join(", ")}`,
-          `- URL: ${b.url}`,
-          ``
+          `## ${b.title} (${b.category}, ${b.status}, ${b.year})`, b.summary,
+          `- Stack: ${b.stack.join(", ")}`, `- URL: ${b.url}`, `- Source: ${b.repo}`, ``
         ])
       ].join("\n")
     };
@@ -117,157 +82,97 @@ function resolveRouteSlice(path, site) {
 
   if (path === "/notes") {
     return {
-      json: { author: identity.name, notes },
+      json: { author: i.name, notes },
       markdown: [
-        `# Notes — ${identity.name}`,
-        ``,
-        ...notes.flatMap((n) => [
-          `## ${n.title} (${n.date})`,
-          `*${n.summary}*`,
-          ``,
-          `${n.body}`,
-          ``
-        ])
+        `# Field Notes: ${i.name}`, ``,
+        ...notes.flatMap((n) => [`## ${n.title} (${n.date})`, `*${n.summary}*`, ``, n.body, ``])
+      ].join("\n")
+    };
+  }
+
+  if (path === "/now") {
+    return {
+      json: { name: i.name, availability: i.availability, now },
+      markdown: [
+        `# Now: ${i.name}`, `Updated ${now.updated}`, ``,
+        `## Current focus`, ...now.focus.map((f) => `- ${f}`), ``,
+        `## Reading`, ...now.reading.map(readingLine), ``,
+        `## Availability`, i.availability.summary
       ].join("\n")
     };
   }
 
   return {
-    json: { name: identity.name, availability: identity.availability, now },
+    json: { identity: i, now, selected_work: builds, field_notes: notes.slice(0, 2) },
     markdown: [
-      `# Now — ${identity.name}`,
-      `Last updated: ${now.updated}`,
-      ``,
-      `## Focus`,
-      ...now.focus.map((f) => `- ${f}`),
-      ``,
-      `## Reading`,
-      ...now.reading.map((r) => `- ${r}`),
-      ``,
-      `## Availability`,
-      `${identity.availability.summary}`
+      `# ${i.name}`, `> ${i.thesis}`, ``, i.bio, ``,
+      `## Availability`, i.availability.summary, ``,
+      `## Selected work`, ...builds.map((b) => `- **${b.title}** (${b.category}, ${b.status}): ${b.tagline} ${b.url}`), ``,
+      `## Field notes`, ...notes.slice(0, 2).map((n) => `- **${n.title}** (${n.date}): ${n.summary}`), ``,
+      `## Connect`, ...contact(i)
     ].join("\n")
   };
 }
 
-async function handleMcp(request, env, url) {
-  if (request.method === "OPTIONS") {
-    return new Response(null, {
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      }
-    });
-  }
+// ---- MCP (JSON-RPC 2.0 over HTTP) ----
 
+const TOOL_DEFS = [
+  { name: "get_profile", description: "Austin Preston's thesis, bio, availability, focus areas, and verified links.", inputSchema: { type: "object", properties: {} } },
+  { name: "search_builds", description: "List or filter systems, models, and experiments.", inputSchema: { type: "object", properties: {
+      category: { type: "string", description: "Optional: system or experiment" },
+      query: { type: "string", description: "Optional text to match in title, summary, or stack" } } } },
+  { name: "read_notes", description: "Read field notes on physical intelligence, cognitive science, and ecological interfaces.", inputSchema: { type: "object", properties: {
+      slug: { type: "string", description: "Optional note slug for a single note" } } } },
+  { name: "get_now", description: "Current focus, reading, and availability.", inputSchema: { type: "object", properties: {} } }
+];
+
+const rpc = (id, body, status = 200) => Response.json({ jsonrpc: "2.0", id: id ?? null, ...body }, { status, headers: CORS });
+
+async function handleMcp(request, env, url) {
+  if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (request.method === "GET") {
     return Response.json({
-      name: "austinpreston-os",
-      version: "2.0.0",
-      protocol: "MCP (JSON-RPC 2.0 over HTTP)",
-      endpoint: "https://austinpreston.si/api/mcp",
-      tools: ["get_profile", "search_builds", "read_notes", "get_now"]
-    });
+      name: "austinpreston-os", version: VERSION, protocol: "MCP (JSON-RPC 2.0 over HTTP)",
+      endpoint: `${url.origin}/api/mcp`, tools: TOOLS
+    }, { headers: CORS });
   }
+  if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: CORS });
 
-  if (request.method !== "POST") {
-    return new Response("Method Not Allowed", { status: 405 });
+  let msg;
+  try { msg = await request.json(); } catch { return rpc(null, { error: { code: -32700, message: "Parse error" } }, 400); }
+  const { id, method, params } = msg || {};
+
+  if (id === undefined && typeof method === "string" && method.startsWith("notifications/")) {
+    return new Response(null, { status: 202, headers: CORS });
   }
-
-  const { id, method, params } = await request.json();
-
   if (method === "initialize") {
-    return Response.json({
-      jsonrpc: "2.0",
-      id,
-      result: {
-        protocolVersion: "2024-11-05",
-        capabilities: { tools: {} },
-        serverInfo: { name: "austinpreston.si", version: "2.0.0" }
-      }
-    });
+    return rpc(id, { result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "austinpreston.si", version: VERSION } } });
   }
-
-  if (method === "tools/list") {
-    return Response.json({
-      jsonrpc: "2.0",
-      id,
-      result: {
-        tools: [
-          {
-            name: "get_profile",
-            description: "Get Austin Preston's thesis, bio, availability, and verified links.",
-            inputSchema: { type: "object", properties: {} }
-          },
-          {
-            name: "search_builds",
-            description: "List or filter Austin Preston's products, systems, and experiments.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                category: { type: "string", description: "Optional filter: product, system, or experiment" }
-              }
-            }
-          },
-          {
-            name: "read_notes",
-            description: "Read Austin Preston's essays and technical field notes.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                slug: { type: "string", description: "Optional note slug to fetch full text" }
-              }
-            }
-          },
-          {
-            name: "get_now",
-            description: "Check what Austin Preston is currently building, reading, and open to.",
-            inputSchema: { type: "object", properties: {} }
-          }
-        ]
-      }
-    });
-  }
+  if (method === "ping") return rpc(id, { result: {} });
+  if (method === "tools/list") return rpc(id, { result: { tools: TOOL_DEFS } });
 
   if (method === "tools/call") {
-    const site = await getSiteData(env, url.origin);
-    const toolName = params?.name;
+    const site = await getSite(env, url.origin);
     const args = params?.arguments || {};
-    let payload;
-
-    if (toolName === "get_profile") {
-      payload = site.identity;
-    } else if (toolName === "search_builds") {
-      payload = args.category
-        ? site.builds.filter((b) => b.category.toLowerCase() === args.category.toLowerCase())
-        : site.builds;
-    } else if (toolName === "read_notes") {
-      payload = args.slug
-        ? site.notes.find((n) => n.slug === args.slug) || { error: "Note not found" }
-        : site.notes;
-    } else if (toolName === "get_now") {
-      payload = { availability: site.identity.availability, ...site.now };
-    } else {
-      return Response.json({
-        jsonrpc: "2.0",
-        id,
-        error: { code: -32601, message: `Unknown tool: ${toolName}` }
-      });
-    }
-
-    return Response.json({
-      jsonrpc: "2.0",
-      id,
-      result: {
-        content: [{ type: "text", text: JSON.stringify(payload, null, 2) }]
+    let data;
+    switch (params?.name) {
+      case "get_profile": data = site.identity; break;
+      case "search_builds": {
+        const cat = (args.category || "").toLowerCase();
+        const q = (args.query || "").toLowerCase();
+        data = site.builds.filter((b) =>
+          (!cat || b.category.toLowerCase() === cat) &&
+          (!q || [b.title, b.summary, b.tagline, ...b.stack].join(" ").toLowerCase().includes(q)));
+        break;
       }
-    });
+      case "read_notes":
+        data = args.slug ? site.notes.find((n) => n.slug === args.slug) || { error: "Note not found" } : site.notes;
+        break;
+      case "get_now": data = { availability: site.identity.availability, ...site.now }; break;
+      default: return rpc(id, { error: { code: -32602, message: `Unknown tool: ${params?.name}` } });
+    }
+    return rpc(id, { result: { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] } });
   }
 
-  return Response.json({
-    jsonrpc: "2.0",
-    id,
-    error: { code: -32601, message: "Method not supported" }
-  });
+  return rpc(id, { error: { code: -32601, message: "Method not found" } });
 }

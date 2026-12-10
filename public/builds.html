@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Work: Austin Preston</title>
+  <meta name="description" content="Systems, models, and experiments in embodied AI and physical intelligence by Austin Preston, including austinpreston.si and world-model experiments." />
+  <link rel="canonical" href="https://austinpreston.si/builds" />
+  <link rel="alternate" type="text/markdown" href="/builds?format=md" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="me" href="https://github.com/austinpreston" />
+  <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
+  <link rel="me" href="mailto:contact@austinpreston.si" />
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <a class="wordmark" href="/">Austin Preston</a>
+      <div class="nav-links">
+        <a href="/builds" aria-current="page">Builds</a>
+        <a href="/notes">Notes</a>
+        <a href="/now">Now</a>
+      </div>
+    </nav>
+
+    <main id="human-view">
+      <h1>Selected Work</h1>
+      <p class="lead">Systems, models, and experiments on embodied AI, world models, and interfaces that serve both people and agents.</p>
+      <div class="filters" role="group" aria-label="Filter by type">
+        <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All</button>
+        <button class="filter-btn" data-filter="system" aria-pressed="false" type="button">Systems</button>
+        <button class="filter-btn" data-filter="experiment" aria-pressed="false" type="button">Experiments</button>
+      </div>
+      <div class="entries" id="builds-list"></div>
+      <noscript><p>This page also exists as plain text: <a href="/builds?format=md">Markdown version</a>.</p></noscript>
+    </main>
+
+    <pre id="machine-view" aria-live="polite"></pre>
+
+    <footer>
+      <div class="footer-links" id="footer-links">
+        <a href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
+        <a href="https://github.com/austinpreston" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/austintpreston" rel="me">LinkedIn</a>
+      </div>
+      <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">view: human</button>
+    </footer>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

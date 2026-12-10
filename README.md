@@ -1,26 +1,50 @@
 # austinpreston.si
 
-Personal operating system and AI-native web presence for **Austin Preston**.
+Personal site of **Austin Preston**: cognitive science to computer science, working on embodied AI and physical intelligence (perception-action loops, spatial reasoning, world models, ecological interfaces).
 
-Built from a single data source (`_data/site.json`) to serve an editorial multi-page interface to human visitors alongside structured Markdown, JSON, discovery metadata, and an MCP endpoint for autonomous agents.
+One data file (`public/_data/site.json`) drives everything: editorial HTML for people, plus Markdown, JSON, `llms.txt`, an agent card, and an MCP server for agents, all from the same URLs.
+
+- Site: https://austinpreston.si
+- GitHub: https://github.com/austinpreston
+- LinkedIn: https://www.linkedin.com/in/austintpreston
+- Email: contact@austinpreston.si
 
 ## Structure
 
 ```text
-├── public/
-│   ├── _data/
-│   │   └── site.json          # Single source of truth (identity, builds, notes, now)
-│   ├── .well-known/
-│   │   └── agent.json         # Machine discovery & capability manifest
-│   ├── assets/
-│   │   ├── style.css          # Editorial visual styles & human/machine view toggle
-│   │   └── app.js             # Page hydration & live view switcher
-│   ├── index.html             # Overview, thesis, featured builds & recent notes
-│   ├── builds.html            # Filterable builds, products & experiments
-│   ├── notes.html             # Essays & field notes
-│   ├── now.html               # Current focus, reading & availability
-│   └── llms.txt               # Plain-text index for LLM crawlers & agents
-└── functions/                 # Edge handlers / Worker logic
-    ├── _middleware.js         # Content negotiation & ambient Link headers
-    └── api/
-        └── mcp.js             # JSON-RPC MCP server over HTTP
+├── wrangler.jsonc             # Worker + static assets (run_worker_first: true)
+├── src/index.js               # Content negotiation, MCP server, Link headers
+└── public/
+    ├── _data/site.json        # Single source of truth
+    ├── .well-known/agent.json # Agent capability manifest
+    ├── assets/{style.css,app.js}
+    ├── index.html             # Thesis, bio, availability, Selected Work, Field Notes
+    ├── builds.html            # /builds  Selected Work
+    ├── notes.html             # /notes   Field Notes
+    ├── now.html               # /now     Focus, reading, availability
+    └── llms.txt               # Plain-text index for LLM crawlers
+```
+
+## Reading the same page three ways
+
+| Want | Ask with |
+| --- | --- |
+| HTML | a browser |
+| Markdown | `Accept: text/markdown` or `?format=md` |
+| JSON | `Accept: application/json` or `?format=json` |
+
+The footer's `view: human` toggle fetches the page's Markdown on demand.
+
+## MCP
+
+`POST /api/mcp` (JSON-RPC 2.0): `get_profile`, `search_builds`, `read_notes`, `get_now`.
+
+## Editing
+
+Change `site.json` and the Markdown, JSON, and MCP outputs and hydrated pages update together. Keep the static copy in the HTML files, `llms.txt`, and `agent.json` in step by hand.
+
+## Deploy
+
+```sh
+npx wrangler deploy
+```

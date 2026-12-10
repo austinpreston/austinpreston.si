@@ -1,18 +1,20 @@
 # Austin Preston
 
-> Designing software systems where human intuition and autonomous agents share the same underlying substrate.
+> Intelligence is not disembodied text. Building computational systems rooted in cognitive science and physical intelligence.
 
-Every route on austinpreston.si supports native content negotiation (`Accept: text/markdown` or `Accept: application/json`).
+Austin Preston came to computer science from cognitive science. His focus is embodied AI and physical intelligence: perception-action loops, spatial reasoning, world models, and ecological interfaces. He is open to research collaborations, physical AI engineering work, and founding conversations.
 
-## Surfaces
-- [Overview](https://austinpreston.si/): Thesis, bio, availability, and current focus.
-- [Builds](https://austinpreston.si/builds): Products, systems, and experiments.
-- [Notes](https://austinpreston.si/notes): Essays and field notes on systems and AI-native design.
-- [Now](https://austinpreston.si/now): Real-time focus, reading list, and availability.
+Every page supports content negotiation: send `Accept: text/markdown` or `Accept: application/json`, or add `?format=md` or `?format=json`.
 
-## Agent Protocol
-- [Remote MCP Server](https://austinpreston.si/api/mcp): JSON-RPC 2.0 endpoint exposing `get_profile`, `search_builds`, `read_notes`, and `get_now`.
-- [Agent Card](https://austinpreston.si/.well-known/agent.json): Machine capability manifest.
+## Pages
+- [Overview](https://austinpreston.si/): Thesis, bio, availability, selected work, field notes.
+- [Selected Work](https://austinpreston.si/builds): Systems, models, and experiments.
+- [Field Notes](https://austinpreston.si/notes): Why physical intelligence needs cognitive science; affordances for humans and semantics for agents.
+- [Now](https://austinpreston.si/now): Current focus, reading (Gibson, Gallagher, Braitenberg), availability.
+
+## Agent protocol
+- [MCP server](https://austinpreston.si/api/mcp): JSON-RPC 2.0 over HTTP with `get_profile`, `search_builds`, `read_notes`, `get_now`.
+- [Agent card](https://austinpreston.si/.well-known/agent.json): Capability manifest.
 
 ## Contact
 - Email: contact@austinpreston.si

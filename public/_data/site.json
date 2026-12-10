@@ -5,12 +5,14 @@
     "domain": "https://austinpreston.si",
     "email": "contact@austinpreston.si",
     "thesis": "Intelligence is not disembodied text. Building computational systems rooted in cognitive science and physical intelligence.",
-    "bio": "Background in cognitive science, currently studying computer science. I explore how biological principles of perception, action, and spatial reasoning translate into embodied AI and physical-world software.",
+    "description": "Austin Preston studies computer science after a cognitive science background, working on embodied AI, perception-action loops, spatial reasoning, and world models.",
+    "bio": "I came to computer science from cognitive science, and I work on the problem that connects them: how perception, action, and spatial reasoning produce intelligence in a body, and how to build that into machines. My focus is embodied AI and physical intelligence: sensorimotor loops, world models, and systems that act under real-world uncertainty.",
     "location": "Switzerland",
+    "focus_areas": ["embodied AI", "perception-action loops", "spatial reasoning", "world models", "ecological interfaces"],
     "availability": {
       "status": "open",
-      "summary": "Studying computer science; open to research collaborations, physical AI engineering roles, and conversations on embodied cognition.",
-      "open_to": ["research_collaboration", "physical_ai_engineering", "founding_roles"]
+      "summary": "Studying computer science. Open to research collaborations, physical AI engineering work, and founding conversations.",
+      "open_to": ["research_collaboration", "physical_ai_engineering", "founding_conversations"]
     },
     "links": {
       "github": "https://github.com/austinpreston",
@@ -18,16 +20,16 @@
     }
   },
   "now": {
-    "updated": "2026-12-10",
+    "updated": "2026-12-09",
     "focus": [
-      "Bridging cognitive science models of perception-action loops with modern computer science architectures.",
-      "Investigating physical intelligence: world models, spatial reasoning, and how AI systems ground symbols in real-world physics.",
-      "Architecting austinpreston.si as a dual-substrate interface—human editorial typography on the surface, deterministic machine protocols underneath."
+      "Connecting cognitive science models of perception and action with the architectures used in computer science.",
+      "Physical intelligence: world models, spatial reasoning, and how a system grounds symbols in physics instead of in other symbols.",
+      "Building austinpreston.si as an ecological interface: one URL that gives people affordances and gives agents deterministic semantics."
     ],
     "reading": [
-      "The Ecological Approach to Visual Perception — James J. Gibson",
-      "How the Body Shapes the Mind — Shaun Gallagher",
-      "Vehicles: Experiments in Synthetic Psychology — Valentino Braitenberg"
+      { "title": "The Ecological Approach to Visual Perception", "author": "James J. Gibson", "why": "Perception as picking up what the environment offers for action." },
+      { "title": "How the Body Shapes the Mind", "author": "Shaun Gallagher", "why": "What a body contributes to cognition before any reasoning starts." },
+      { "title": "Vehicles: Experiments in Synthetic Psychology", "author": "Valentino Braitenberg", "why": "How little machinery it takes for behavior to look like intention." }
     ]
   },
   "builds": [
@@ -37,21 +39,21 @@
       "category": "system",
       "status": "live",
       "year": "2026",
-      "tagline": "A dual-substrate personal operating system for human minds and autonomous agents.",
-      "summary": "Designed around ecological interface principles: serves calm, high-affordance typography to human visitors while negotiating deterministic Markdown, JSON, and MCP tool calls for AI agents from the exact same URLs.",
-      "stack": ["Edge Workers", "Content Negotiation", "MCP", "JSON-LD"],
+      "tagline": "An ecological interface for people and agents, from one source of truth.",
+      "summary": "People get calm, readable pages that make their next action obvious. Agents get Markdown, JSON, and MCP tools from the same URLs. Both read one data file, so the two views cannot drift apart.",
+      "stack": ["Cloudflare Workers", "Content negotiation", "MCP", "JSON-LD"],
       "url": "https://austinpreston.si",
       "repo": "https://github.com/austinpreston/austinpreston.si"
     },
     {
       "slug": "embodied-perception-lab",
-      "title": "Sensorimotor & World Model Experiments",
+      "title": "Sensorimotor and world-model experiments",
       "category": "experiment",
       "status": "building",
       "year": "2026",
-      "tagline": "Exploring grounded spatial representations and low-latency control loops.",
-      "summary": "Applying cognitive science frameworks (affordances, active inference, and predictive coding) to simulated and physical environments where agents must act under real-world uncertainty.",
-      "stack": ["Python", "PyTorch", "Computer Vision", "Control Systems"],
+      "tagline": "Grounded spatial representations and tight perception-action loops.",
+      "summary": "Testing ideas from cognitive science (affordances, predictive coding, active inference) in simulated and physical environments where an agent must act with incomplete information.",
+      "stack": ["Python", "PyTorch", "Computer vision", "Control systems"],
       "url": "https://austinpreston.si/builds",
       "repo": "https://github.com/austinpreston"
     }
@@ -59,17 +61,17 @@
   "notes": [
     {
       "slug": "beyond-disembodied-tokens",
-      "title": "Why Physical Intelligence Needs Cognitive Science",
-      "date": "2026-12-10",
-      "summary": "Scaling language models predicts the next word, but physical intelligence requires predicting the consequences of action in a three-dimensional world.",
-      "body": "In cognitive science, Moravec's paradox has been obvious for decades: abstract reasoning is computationally cheap, while sensorimotor control is extraordinarily hard. Moving into computer science with a focus on physical AI, the central challenge isn't just bigger models—it's grounding representations in physics, affordances, and closed perception-action loops."
+      "title": "Why physical intelligence needs cognitive science",
+      "date": "2026-12-09",
+      "summary": "Predicting the next word is not predicting what happens when you act. Physical intelligence needs the second.",
+      "body": "Moravec's paradox has been visible to cognitive scientists for decades: abstract reasoning is cheap to compute, while perception and movement, which every toddler manages, are enormously hard. Scaling text models does not remove that asymmetry. It hides it.\n\nThe symbol grounding problem says the same thing from another side. Symbols defined only by other symbols never touch the world. A system that acts has to tie its representations to physics: what a surface can bear, how far an arm reaches, what a push will do. That grounding comes from closed perception-action loops, which cognitive science has studied in animals and infants for a long time. Computer science now has the compute to build them."
     },
     {
       "slug": "ecological-interfaces",
-      "title": "Affordances for Humans, Semantics for Machines",
+      "title": "Affordances for humans, semantics for agents",
       "date": "2026-12-08",
-      "summary": "Designing software by applying J.J. Gibson's theory of affordances to dual human-agent systems.",
-      "body": "Humans perceive environments through affordances—what an interface invites you to do visually and spatially. Autonomous agents perceive environments through structured semantics and protocols. A well-engineered system shouldn't force humans to read machine plumbing, nor force machines to scrape visual layout."
+      "summary": "Gibson's affordances describe how people read a page. Agents need something else: explicit, deterministic structure.",
+      "body": "Gibson argued that people do not perceive neutral shapes and then infer meaning. They perceive what the environment offers: a handle to pull, a ledge to sit on, a link to follow. A good interface works the same way, through layout, weight, and clear next steps.\n\nAn agent has no use for visual affordances. It needs semantics it can rely on: named fields, stable URLs, typed tools. Making people parse machine plumbing is a failure, and so is making machines scrape layout. This site serves each from the same URL and the same data."
     }
   ]
 }

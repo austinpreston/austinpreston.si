@@ -1,12 +1,19 @@
 {
   "name": "Austin Preston",
-  "description": "Personal operating system, builds, writing, and live MCP server for Austin Preston.",
+  "description": "Cognitive science to computer science; embodied AI and physical intelligence. Personal site with Markdown, JSON, and MCP access to the same content.",
   "url": "https://austinpreston.si",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "capabilities": {
     "content_negotiation": ["text/html", "text/markdown", "application/json"],
+    "format_param": ["md", "json"],
     "mcp_endpoint": "https://austinpreston.si/api/mcp",
+    "mcp_tools": ["get_profile", "search_builds", "read_notes", "get_now"],
     "llms_txt": "https://austinpreston.si/llms.txt"
   },
-  "routes": ["/", "/builds", "/notes", "/now"]
+  "routes": ["/", "/builds", "/notes", "/now"],
+  "links": {
+    "github": "https://github.com/austinpreston",
+    "linkedin": "https://www.linkedin.com/in/austintpreston",
+    "email": "mailto:contact@austinpreston.si"
+  }
 }

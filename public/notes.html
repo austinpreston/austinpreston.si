@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notes — Austin Preston</title>
+  <title>Field Notes: Austin Preston</title>
+  <meta name="description" content="Field notes on why physical intelligence needs cognitive science, Moravec's paradox, symbol grounding, and Gibsonian affordances for people versus semantics for agents." />
+  <link rel="canonical" href="https://austinpreston.si/notes" />
+  <link rel="alternate" type="text/markdown" href="/notes?format=md" />
   <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="me" href="https://github.com/austinpreston" />
+  <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
+  <link rel="me" href="mailto:contact@austinpreston.si" />
 </head>
 <body>
   <div class="shell">
@@ -18,16 +24,21 @@
     </nav>
 
     <main id="human-view">
-      <h1>Notes</h1>
-      <p class="lead">Thinking in public on systems, AI-native interfaces, and software craft.</p>
-      <div class="card-list" id="notes-list"></div>
+      <h1>Field Notes</h1>
+      <p class="lead">Why physical intelligence needs cognitive science, and what Gibson's affordances mean for software that serves people and agents.</p>
+      <div class="entries" id="notes-list"></div>
+      <noscript><p>This page also exists as plain text: <a href="/notes?format=md">Markdown version</a>.</p></noscript>
     </main>
 
-    <pre id="machine-view"></pre>
+    <pre id="machine-view" aria-live="polite"></pre>
 
     <footer>
-      <div class="footer-links" id="footer-links"></div>
-      <button class="mode-toggle" id="mode-toggle" type="button">view: human</button>
+      <div class="footer-links" id="footer-links">
+        <a href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
+        <a href="https://github.com/austinpreston" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/austintpreston" rel="me">LinkedIn</a>
+      </div>
+      <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">view: human</button>
     </footer>
   </div>
   <script src="/assets/app.js"></script>

@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Now — Austin Preston</title>
+  <title>Now: Austin Preston</title>
+  <meta name="description" content="What Austin Preston is working on and reading now: physical intelligence, world models, cognitive science, and Gibson, Gallagher, and Braitenberg." />
+  <link rel="canonical" href="https://austinpreston.si/now" />
+  <link rel="alternate" type="text/markdown" href="/now?format=md" />
   <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="me" href="https://github.com/austinpreston" />
+  <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
+  <link rel="me" href="mailto:contact@austinpreston.si" />
 </head>
 <body>
   <div class="shell">
@@ -19,23 +25,25 @@
 
     <main id="human-view">
       <h1>Now</h1>
-      <p class="lead" id="now-updated"></p>
-
-      <h2>Current Focus</h2>
+      <p class="lead" id="now-updated">Bridging cognitive science and computer science to build physical intelligence.</p>
+      <h2>Current focus</h2>
       <ul class="prose-list" id="now-focus"></ul>
-
       <h2>Reading</h2>
       <ul class="prose-list" id="now-reading"></ul>
-
       <h2>Availability</h2>
-      <p id="now-availability"></p>
+      <p id="now-availability">Studying computer science. Open to research collaborations, physical AI engineering work, and founding conversations.</p>
+      <noscript><p>This page also exists as plain text: <a href="/now?format=md">Markdown version</a>.</p></noscript>
     </main>
 
-    <pre id="machine-view"></pre>
+    <pre id="machine-view" aria-live="polite"></pre>
 
     <footer>
-      <div class="footer-links" id="footer-links"></div>
-      <button class="mode-toggle" id="mode-toggle" type="button">view: human</button>
+      <div class="footer-links" id="footer-links">
+        <a href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
+        <a href="https://github.com/austinpreston" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/austintpreston" rel="me">LinkedIn</a>
+      </div>
+      <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">view: human</button>
     </footer>
   </div>
   <script src="/assets/app.js"></script>
