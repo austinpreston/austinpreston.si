@@ -4,107 +4,91 @@
     "handle": "austinpreston",
     "domain": "https://austinpreston.si",
     "email": "contact@austinpreston.si",
-    "thesis": "Impact driven by curiosity. Building the future through technology.",
-    "description": "Austin Preston is a builder driven by curiosity and aimed at impact, studying computer science after a cognitive science background. Interests include physical AI, embodied intelligence, and world models.",
-    "bio": "I'm driven by curiosity and by wanting my work to matter. I'm studying computer science after starting in cognitive science, and I build things to find out how they work and what they could change. The questions pulling at me right now are about physical AI: how machines perceive, move, and reason about the world.",
-    "location": "Switzerland",
+    "thesis": "Intelligence is not disembodied text. Building computational systems rooted in cognitive science, physical intelligence, and probabilistic engineering.",
+    "bio": "Founder building continuous change and risk infrastructure for hardware teams. Background in cognitive science, currently studying computer science, exploring how biological perception-action loops and Bayesian risk modeling translate into physical-world software.",
+    "location": "Ottawa, Canada",
     "availability": {
-      "status": "open",
-      "summary": "Studying computer science. Open to research collaborations, physical AI engineering work, and founding conversations.",
-      "open_to": [
-        "research_collaboration",
-        "physical_ai_engineering",
-        "founding_conversations"
-      ]
+      "status": "building",
+      "summary": "Building Polarstone Labs in stealth while studying computer science; open to conversations with hardware engineering leaders, researchers, and builders working on physical systems.",
+      "open_to": ["hardware_engineering_conversations", "research_collaboration", "advisory"]
     },
     "links": {
       "github": "https://github.com/austinpreston",
       "linkedin": "https://www.linkedin.com/in/austintpreston"
-    },
-    "interests": [
-      "cognitive science",
-      "physical AI",
-      "embodied intelligence",
-      "world models",
-      "spatial reasoning",
-      "ecological interfaces"
-    ]
+    }
   },
   "now": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-13",
     "focus": [
-      "Connecting cognitive science models of perception and action with the architectures used in computer science.",
-      "Physical intelligence: world models, spatial reasoning, and how a system grounds symbols in physics instead of in other symbols.",
-      "Building austinpreston.si as an ecological interface: one URL that gives people affordances and gives agents deterministic semantics."
+      "Building Polarstone Labs in stealth: software infrastructure that models coupled electrical, thermal, mechanical, and supply-chain risk for hardware teams.",
+      "Bridging cognitive science models of perception-action loops and Bayesian inference with computer science architectures.",
+      "Investigating physical intelligence: world models, spatial reasoning, and how computational systems ground decisions in physical constraints."
     ],
     "reading": [
-      {
-        "title": "The Ecological Approach to Visual Perception",
-        "author": "James J. Gibson",
-        "why": "Perception as picking up what the environment offers for action."
-      },
-      {
-        "title": "How the Body Shapes the Mind",
-        "author": "Shaun Gallagher",
-        "why": "What a body contributes to cognition before any reasoning starts."
-      },
-      {
-        "title": "Vehicles: Experiments in Synthetic Psychology",
-        "author": "Valentino Braitenberg",
-        "why": "How little machinery it takes for behavior to look like intention."
-      }
+      "The Ecological Approach to Visual Perception — James J. Gibson",
+      "How the Body Shapes the Mind — Shaun Gallagher",
+      "Vehicles: Experiments in Synthetic Psychology — Valentino Braitenberg"
     ]
   },
   "builds": [
+    {
+      "slug": "polarstone",
+      "title": "Polarstone Labs",
+      "category": "product",
+      "status": "stealth",
+      "year": "2026",
+      "tagline": "Continuous change and risk infrastructure for hardware teams.",
+      "summary": "Software platform applying Bayesian and actuarial risk modeling to coupled hardware engineering changes—quantifying electrical, thermal, mechanical, and supply-chain cascade risk before teams commit to a board respin.",
+      "stack": ["Probabilistic Graphs", "Bayesian Inference", "ECAD / MCAD", "Supply Intelligence"],
+      "url": "https://austinpreston.si",
+      "repo": "https://github.com/austinpreston"
+    },
     {
       "slug": "austinpreston-os",
       "title": "austinpreston.si",
       "category": "system",
       "status": "live",
       "year": "2026",
-      "tagline": "An ecological interface for people and agents, from one source of truth.",
-      "summary": "People get calm, readable pages that make their next action obvious. Agents get Markdown, JSON, and MCP tools from the same URLs. Both read one data file, so the two views cannot drift apart.",
-      "stack": [
-        "Cloudflare Workers",
-        "Content negotiation",
-        "MCP",
-        "JSON-LD"
-      ],
+      "tagline": "A dual-substrate personal operating system for human minds and autonomous agents.",
+      "summary": "Designed around ecological interface principles: serves calm, high-affordance typography to human visitors while negotiating deterministic Markdown, JSON, and MCP tool calls for AI agents from the exact same URLs.",
+      "stack": ["Edge Workers", "Content Negotiation", "MCP", "JSON-LD"],
       "url": "https://austinpreston.si",
       "repo": "https://github.com/austinpreston/austinpreston.si"
     },
     {
       "slug": "embodied-perception-lab",
-      "title": "Sensorimotor and world-model experiments",
+      "title": "Sensorimotor & World Model Experiments",
       "category": "experiment",
       "status": "building",
       "year": "2026",
-      "tagline": "Grounded spatial representations and tight perception-action loops.",
-      "summary": "Testing ideas from cognitive science (affordances, predictive coding, active inference) in simulated and physical environments where an agent must act with incomplete information.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Computer vision",
-        "Control systems"
-      ],
+      "tagline": "Exploring grounded spatial representations and low-latency control loops.",
+      "summary": "Applying cognitive science frameworks—affordances, active inference, and predictive coding—to simulated and physical environments where systems must act under real-world uncertainty.",
+      "stack": ["Python", "Julia", "PyTorch", "Control Systems"],
       "url": "https://austinpreston.si/builds",
       "repo": "https://github.com/austinpreston"
     }
   ],
   "notes": [
     {
+      "slug": "coupled-risk-in-physical-systems",
+      "title": "Why Static Tools Break in a Moving Physical World",
+      "date": "2026-12-13",
+      "summary": "Software conquered complexity with dependency graphs and continuous integration. Hardware still relies on nominal snapshots and static safety factors.",
+      "body": "In physical systems, changing one component rarely stays local—electrical, thermal, mechanical, and supply constraints are tightly coupled. Treating engineering changes as probabilistic, evidence-graded decisions rather than binary spec matches turns hidden cascade risk into measurable margin."
+    },
+    {
       "slug": "beyond-disembodied-tokens",
-      "title": "Why physical intelligence needs cognitive science",
-      "date": "2026-12-09",
-      "summary": "Predicting the next word is not predicting what happens when you act. Physical intelligence needs the second.",
-      "body": "Moravec's paradox has been visible to cognitive scientists for decades: abstract reasoning is cheap to compute, while perception and movement, which every toddler manages, are enormously hard. Scaling text models does not remove that asymmetry. It hides it.\n\nThe symbol grounding problem says the same thing from another side. Symbols defined only by other symbols never touch the world. A system that acts has to tie its representations to physics: what a surface can bear, how far an arm reaches, what a push will do. That grounding comes from closed perception-action loops, which cognitive science has studied in animals and infants for a long time. Computer science now has the compute to build them."
+      "title": "Why Physical Intelligence Needs Cognitive Science",
+      "date": "2026-12-10",
+      "summary": "Scaling language models predicts the next word, but physical intelligence requires predicting the consequences of action in a three-dimensional world.",
+      "body": "In cognitive science, Moravec's paradox has been obvious for decades: abstract reasoning is computationally cheap, while sensorimotor control is extraordinarily hard. Moving into computer science with a focus on physical AI, the central challenge isn't just bigger models—it's grounding representations in physics, affordances, and closed perception-action loops."
     },
     {
       "slug": "ecological-interfaces",
-      "title": "Affordances for humans, semantics for agents",
+      "title": "Affordances for Humans, Semantics for Machines",
       "date": "2026-12-08",
-      "summary": "Gibson's affordances describe how people read a page. Agents need something else: explicit, deterministic structure.",
-      "body": "Gibson argued that people do not perceive neutral shapes and then infer meaning. They perceive what the environment offers: a handle to pull, a ledge to sit on, a link to follow. A good interface works the same way, through layout, weight, and clear next steps.\n\nAn agent has no use for visual affordances. It needs semantics it can rely on: named fields, stable URLs, typed tools. Making people parse machine plumbing is a failure, and so is making machines scrape layout. This site serves each from the same URL and the same data."
+      "summary": "Designing software by applying J.J. Gibson's theory of affordances to dual human-agent systems.",
+      "body": "Humans perceive environments through affordances—what an interface invites you to do visually and spatially. Autonomous agents perceive environments through structured semantics and protocols. A well-engineered system shouldn't force humans to read machine plumbing, nor force machines to scrape visual layout."
     }
   ]
 }
