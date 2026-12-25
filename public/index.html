@@ -1,79 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Austin Preston: impact driven by curiosity</title>
-  <meta name="description" content="Austin Preston is a builder driven by curiosity and aimed at impact, studying computer science after a cognitive science background. Interests include physical AI, embodied intelligence, and world models." />
-  <link rel="canonical" href="https://austinpreston.si/" />
-  <link rel="alternate" type="text/markdown" href="/?format=md" />
-  <link rel="stylesheet" href="/assets/style.css" />
-  <link rel="me" href="https://github.com/austinpreston" />
-  <link rel="me" href="https://www.linkedin.com/in/austintpreston" />
-  <link rel="me" href="mailto:contact@austinpreston.si" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Austin Preston",
-    "url": "https://austinpreston.si",
-    "email": "mailto:contact@austinpreston.si",
-    "description": "Austin Preston is a builder driven by curiosity and aimed at impact, studying computer science after a cognitive science background. Interests include physical AI, embodied intelligence, and world models.",
-    "knowsAbout": ["Cognitive science", "Computer science", "Embodied AI", "Physical intelligence", "Perception-action loops", "Spatial reasoning", "World models"],
-    "sameAs": [
-      "https://github.com/austinpreston",
-      "https://www.linkedin.com/in/austintpreston"
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Austin Preston, builder</title>
+<meta name="description" content="Personal site of Austin Preston, a builder studying computer science. It shows shipped projects and research interests, with a 3D penguin-panda that acts out understanding, building and sharing.">
+<style>
+:root{--bg:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--soft:#6e6e73;--link:#0066cc;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--tile:#161617;--ink:#f5f5f7;--soft:#a1a1a6;--link:#2997ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--tile:#161617;--ink:#f5f5f7;--soft:#a1a1a6;--link:#2997ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1024px;margin-inline:auto;padding-inline:24px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-size:14px}
+nav .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:14px}
+nav a{color:var(--ink);margin-left:24px}nav a:first-child{margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+header{text-align:center;padding-top:112px}
+h1{font-size:clamp(2.7rem,8vw,5.5rem);max-width:12ch;margin:0 auto 24px}
+header p{max-width:36em;margin:0 auto;color:var(--soft);font-size:clamp(1.1rem,2.2vw,1.4rem)}
+.btn{display:inline-block;margin-top:32px;padding:12px 26px;border-radius:99px;background:#0071e3;color:#fff;font-size:17px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn:hover{background:#0077ed;transform:scale(1.04);text-decoration:none}
+.stage{margin-top:72px;height:clamp(340px,52vw,560px);border-radius:32px;background:#000;border:1px solid #222;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+section{padding-top:160px}
+h2{font-size:clamp(2rem,5vw,3.5rem);text-align:center;margin-bottom:56px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.g>*{background:var(--tile);border-radius:28px;padding:40px}
+h3{font-size:1.6rem;margin-bottom:12px}
+.g p{color:var(--soft);margin-bottom:16px}
+footer{text-align:center}
+footer.w{padding-block:180px 96px}
+.mail{display:block;font-size:clamp(1.15rem,3.5vw,1.9rem);margin-bottom:48px;overflow-wrap:anywhere}
+footer p{font-size:15px}footer p a{margin:0 14px}
+:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.stage,.g>*,h2{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes in{from{opacity:.2;transform:translateY(32px) scale(.98)}}
+@media(max-width:700px){header{padding-top:72px}section{padding-top:104px}.g>*{padding:28px}footer.w{padding-block:120px 72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.stage{background:radial-gradient(circle at 50% 35%,#f2f9ff,#9fc3ec);border:0}
+canvas{cursor:pointer}
+h3 small{font:400 15px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}
+.role{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,#1c2f6b,#05060f 72%);height:clamp(500px,60vw,660px)}
+.tabs{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs button{border:0;border-radius:99px;padding:8px 18px;background:none;color:#fff;font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-pressed=true]{background:#fff;color:#000}
+.cap{position:absolute;top:24px;left:16px;right:16px;text-align:center;color:#fff;font:600 clamp(1.05rem,2.4vw,1.5rem)/1.3 -apple-system,system-ui,sans-serif;pointer-events:none;transition:opacity .4s}
+.tabs button{position:relative;overflow:hidden}
+canvas{cursor:grab}canvas:active{cursor:grabbing}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <nav>
-      <a class="wordmark" href="/">Austin Preston</a>
-      <div class="nav-links">
-        <a href="/builds">Builds</a>
-        <a href="/notes">Notes</a>
-        <a href="/now">Now</a>
-      </div>
-    </nav>
-
-    <main id="human-view">
-      <h1 id="thesis">Impact driven by curiosity. Building the future through technology.</h1>
-      <p class="lead" id="bio">I'm driven by curiosity and by wanting my work to matter. I'm studying computer science after starting in cognitive science, and I build things to find out how they work and what they could change. The questions pulling at me right now are about physical AI: how machines perceive, move, and reason about the world.</p>
-      <p class="availability" id="availability">Studying computer science. Open to research collaborations, physical AI engineering work, and founding conversations.</p>
-
-      <p class="interests">Currently curious about <span id="interests">cognitive science, physical AI, embodied intelligence, world models, and spatial reasoning</span>.</p>
-
-      <h2>Ask this site</h2>
-      <form id="ask-form" class="ask">
-        <label for="ask-input" class="meta">Ask about my work, interests, or availability. Answers come from this site's content.</label>
-        <div class="ask-row">
-          <input id="ask-input" type="text" maxlength="300" placeholder="What are you building right now?" autocomplete="off" />
-          <button type="submit" class="filter-btn">Ask</button>
-        </div>
-        <div id="ask-out" aria-live="polite"></div>
-      </form>
-
-      <h2>Selected Work</h2>
-      <div class="entries" id="home-builds"><p><a href="/builds">See all selected work</a></p></div>
-
-      <h2>Field Notes</h2>
-      <div class="entries" id="home-notes"><p><a href="/notes">Read the field notes</a></p></div>
-      <noscript><p>This page also exists as plain text: <a href="/?format=md">Markdown version</a>.</p></noscript>
-    </main>
-
-    <pre id="machine-view" aria-live="polite"></pre>
-
-    <footer>
-      <div class="footer-links" id="footer-links">
-        <a href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
-        <a href="https://github.com/austinpreston" rel="me">GitHub</a>
-        <a href="https://www.linkedin.com/in/austintpreston" rel="me">LinkedIn</a>
-      </div>
-      <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">view: human</button>
-    </footer>
-  </div>
-  <script src="/assets/app.js"></script>
+<nav><div class="w"><a href="#top"><b>Austin Preston</b></a><span><a href="#work">Work</a><a href="#now">Now</a><a href="#contact">Contact</a></span></div></nav>
+<header id="top" class="w">
+<h1>I build for impact, led by curiosity.</h1>
+<p>I’m Austin, based in Ottawa and studying computer science at Carleton University. I bring relentless curiosity to your problem, build software your team won’t want to work without, and show people why it matters. Think forward deployed engineer with a founder’s drive.</p>
+<a class="btn" href="mailto:contact@austinpreston.si">Start a conversation</a>
+<div class="stage"><canvas role="img" aria-label="A 3D penguin-panda that gathers blocks, builds them into a rising chart, then broadcasts them"></canvas>
+<p class="cap">First, I get curious about the problem.</p>
+<div class="tabs"><button aria-pressed="true">Understand</button><button aria-pressed="false">Build</button><button aria-pressed="false">Share</button></div></div>
+</header>
+<main class="w">
+<section id="work">
+<h2>Things I’ve built</h2>
+<div class="g">
+<div>
+<h3><a href="https://github.com/austinpreston/ExamRaven">ExamRaven</a></h3>
+<p>An adaptive exam study app for macOS. It turns your own course materials into lessons, flashcards and practice exams, using local AI.</p>
+<a href="https://github.com/austinpreston/ExamRaven">View on GitHub</a>
+</div>
+<div>
+<h3><a href="https://github.com/austinpreston/ash-does-discrete-math">Ash’s Discrete Math Journey</a></h3>
+<p>A 3D adventure game where every attack is a university-level discrete math question, with 117 questions across 6 gyms.</p>
+<a href="https://github.com/austinpreston/ash-does-discrete-math">View on GitHub</a>
+</div>
+</div>
+</section>
+<section id="now">
+<h2>What I’m working on</h2>
+<div class="g">
+<div><h3 class="role"><a href="https://www.ariaadvisory.ca/">Aria Advisory</a><small>Montreal</small></h3><p><b>Insurtech Product Architect Intern</b></p><p>Building the insurance platform that simulates claims and risk for P&amp;C insurers, working with actuaries to turn their statistical models into reliable infrastructure.</p></div>
+<div><h3 class="role"><a href="https://www.baysly.com/">Baysly</a><small>San Francisco</small></h3><p><b>Customer Success Manager</b></p><p>Digging into how each e-commerce team works, then showing them how Baysly’s behavioral intelligence turns shopper habits into their next smart move.</p></div>
+</div>
+</section>
+</main>
+<footer id="contact" class="w">
+<h2>Have a problem worth solving?</h2>
+<a class="mail" href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
+<p><a href="https://github.com/austinpreston">GitHub</a><a href="https://www.linkedin.com/in/austintpreston">LinkedIn</a><a href="https://x.com/ap_austin">X (Twitter)</a></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const c=document.querySelector('canvas'),stage=c.parentNode;
+let r;
+try{r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true})}catch(e){stage.hidden=true;return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50),pet=new THREE.Group();
+cam.position.set(0,.15,8.4);scene.add(pet,new THREE.HemisphereLight(0xffffff,0x6b86b0,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=col=>new THREE.MeshStandardMaterial({color:col,roughness:.6});
+const black=mat(0x1b1d26),white=mat(0xfafafa),orange=mat(0xff9f1c),ball=new THREE.SphereGeometry(1,48,32);
+function add(m,x,y,z,sx,sy=sx,sz=sx,parent=pet){const o=new THREE.Mesh(ball,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
+add(black,0,-.35,0,1.05,1.2,.95);add(white,0,-.45,.52,.8,.95,.52);
+add(white,0,1.15,0,1);
+const eyes=[],wings=[];
+for(const k of [-1,1]){
+  add(black,k*.72,1.95,0,.34);
+  add(black,k*.38,1.25,.87,.25,.33,.13).rotation.z=k*.5;
+  const eye=new THREE.Group();eye.position.set(k*.36,1.28,.99);pet.add(eye);eyes.push(eye);
+  add(white,0,0,0,.09,.09,.09,eye);add(black,0,0,.07,.05,.05,.05,eye);add(white,.02,.025,.12,.015,.015,.015,eye);
+  const w=new THREE.Group();w.position.set(k*.92,.15,0);w.rotation.z=k*.5;pet.add(w);wings.push(w);
+  add(black,k*.08,-.6,0,.2,.72,.36,w);
+  add(orange,k*.5,-1.55,.4,.42,.15,.55);
+}
+const beak=new THREE.Mesh(new THREE.ConeGeometry(.22,.4,32),orange);beak.position.set(0,.93,1.08);beak.rotation.x=Math.PI/2;beak.scale.z=.7;pet.add(beak);
+const glow=new THREE.MeshBasicMaterial({color:0x58e1ff});
+function torus(rad,tube,arc,m,parent){const o=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,12,96,arc),m);parent.add(o);return o}
+const rings=[1.55,2.1].map(v=>{const o=torus(v,.012,Math.PI*1.7,glow,scene);o.rotation.x=Math.PI/2;o.position.y=-1.7;return o});
+for(const [col,x] of [[0x4da3ff,-4],[0xff5fa2,4]]){const l=new THREE.PointLight(col,1.3,12);l.position.set(x,1,-1.5);scene.add(l)}
+const blockMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}),geo=new THREE.BoxGeometry(.2,.2,.2);
+const bars=[];[3,4,5,6,8,9,11,12].forEach((n,col)=>{for(let row=0;row<n;row++)bars.push([(col-3.5)*.52,-1.5+row*.28,-1.6])});
+const blocks=bars.map(()=>{const o=new THREE.Mesh(geo,blockMat);scene.add(o);return o}),goal=new THREE.Vector3(),tint=new THREE.Color(),tabs=stage.querySelectorAll('button');
+const coins=['$','€','£','¥'].map(ch=>{const k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d');
+  g.fillStyle='#ffc53d';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle='#b97800';g.lineWidth=8;g.stroke();
+  g.fillStyle='#5c3b00';g.font='bold 76px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,68);
+  return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k)})});
+const hidden=new THREE.MeshBasicMaterial({visible:false});
+blocks.forEach((o,i)=>{const c=new THREE.Sprite(coins[i%4]);c.scale.setScalar(.42);o.add(c)});
+let mode=0,since=0,hop=0,spin=0,dragX=null;
+const cap=stage.querySelector('.cap'),lines=['First, I get curious about the problem.','Then I build what solves it.','Then I show people why it matters.'];
+// head gets its own pivot so it can think, nod and look around
+const head=new THREE.Group();head.position.y=.7;pet.add(head);pet.updateMatrixWorld(true);
+pet.children.filter(o=>o!==head&&o.position.y>.7).forEach(o=>head.attach(o));
+const steel=mat(0xcfd8ea);
+function mesh(g,m,parent,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+const glass=new THREE.Group();glass.position.set(.4,.58,1.45);head.add(glass);
+torus(.42,.055,Math.PI*2,steel,glass);
+mesh(new THREE.CircleGeometry(.4,48),new THREE.MeshBasicMaterial({color:0x9fe8ff,transparent:true,opacity:.18,depthWrite:false}),glass);
+const from=new THREE.Vector3(.3,-.3,0),to=new THREE.Vector3(1.05,-.95,-.45),dir=to.clone().sub(from);
+const grip=mesh(new THREE.CylinderGeometry(.07,.07,dir.length(),16),orange,glass);
+grip.position.copy(from).addScaledVector(dir,.5);grip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+const laptop=new THREE.Group();laptop.position.set(0,-.85,1.3);pet.add(laptop);
+mesh(new THREE.BoxGeometry(1.15,.06,.6),steel,laptop);mesh(new THREE.BoxGeometry(1.15,.7,.05),steel,laptop,0,.34,.34).rotation.x=.2;
+add(glow,0,.36,.39,.09,.09,.02,laptop);
+// megaphone: narrow end at the beak, bell pointing out to the side
+const horn=new THREE.Group(),aimAt=new THREE.Vector3(.75,-.05,.66).normalize();head.add(horn);
+horn.position.set(0,.22,1.26).addScaledVector(aimAt,.38);horn.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),aimAt);
+mesh(new THREE.CylinderGeometry(.09,.38,.75,32,1,true),new THREE.MeshStandardMaterial({color:0xffc53d,side:THREE.DoubleSide}),horn);
+const sound=[0,1,2].map(()=>{const o=torus(.3,.022,Math.PI*2,new THREE.MeshBasicMaterial({color:0xffe29a,transparent:true}),horn);o.rotation.x=Math.PI/2;return o});
+const props=[glass,laptop,horn];props.forEach((o,i)=>o.scale.setScalar(i?0.001:1));
+const trend=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([3,4,5,6,8,9,11,12].map((n,c)=>new THREE.Vector3((c-3.5)*.52,-1.5+n*.28,-1.55))),64,.04,8),glow,scene);
+let drawn=0;
+const stars=new THREE.BufferGeometry();stars.setAttribute('position',new THREE.Float32BufferAttribute(Array.from({length:900},(_,i)=>(Math.random()-.5)*(i%3===2?6:22)-(i%3===2?7:0)),3));
+const sky=new THREE.Points(stars,new THREE.PointsMaterial({color:0xaecbff,size:.04,transparent:true,opacity:.8}));scene.add(sky);
+const ease=(o,k,v,a=.09)=>o[k]+=(v-o[k])*a;
+function act(t){
+  const R=wings[1].rotation,L=wings[0].rotation,type=mode===1?Math.sin(t/70)*.12:0;
+  wave*=.97;hop*=.94;
+  ease(R,'z',[.9,.2,.6][mode]+wave*Math.sin(t/90)*.35);ease(L,'z',[-.5,-.2,-2.3+Math.sin(t/160)*.4][mode]);
+  ease(R,'x',[-2.1,-.95+type,-2.2][mode]);ease(L,'x',mode===1?-.95-type:0);
+  ease(head.rotation,'z',mode===0?-.18+Math.sin(t/900)*.08:0);ease(head.rotation,'x',[-.08,.2,-.12][mode]+(mode===1?Math.sin(t/300)*.03:0));
+  ease(head.rotation,'y',tx*.7);
+  props.forEach((o,i)=>o.scale.setScalar(o.scale.x+((i===mode?1:.001)-o.scale.x)*.12));
+  drawn=mode===1?Math.min(1,drawn+.008):0;trend.visible=drawn>.3;trend.geometry.setDrawRange(0,Math.floor(Math.max(0,drawn-.3)/.7*64)*48);
+  pet.position.y=Math.sin(t/700)*.05+Math.sin(hop*Math.PI)*.35;
+  sound.forEach((o,i)=>{const f=(t/900+i/3)%1;o.position.y=-.45-f*.8;o.scale.setScalar(.8+f);o.material.opacity=1-f});
+  sky.rotation.y=Math.sin(t/9000)*.15+tx*.08;
+}
+stage.addEventListener('pointerdown',e=>{if(e.target===c){dragX=e.clientX;c.setPointerCapture(e.pointerId)}});
+stage.addEventListener('pointermove',e=>{if(dragX!==null){spin+=(e.clientX-dragX)*.012;dragX=e.clientX}});
+['pointerup','pointercancel'].forEach(n=>stage.addEventListener(n,()=>dragX=null));
+function setMode(m){if(m!==mode){hop=1;cap.textContent=lines[m]}mode=m;since=performance.now();tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))}
+function arrange(t,snap){
+  tint.set([0xa78bfa,0x4da3ff,0xffb340][mode]);blockMat.color.lerp(tint,snap?1:.06);blockMat.emissive.copy(blockMat.color).multiplyScalar(.45);
+  blocks.forEach((o,i)=>{
+    let size=1;
+    o.material=mode===2?hidden:blockMat;o.children[0].visible=mode===2;
+    if(mode===0){const a=i*2.4+t/1600,v=1.7+(i%5)*.2;goal.set(Math.cos(a)*v,.2+Math.sin(i*1.9+t/900)*1.6,Math.sin(a)*v)}
+    else if(mode===1)goal.set(...bars[i]);
+    else{const f=(t/2000+(i%3)/3)%1,a=Math.floor(i/3)/20*Math.PI*2,v=1.35+f*1.7;goal.set(Math.cos(a)*v,.6+Math.sin(a)*v*.8,-.8);size=1.1-f}
+    o.position.lerp(goal,snap?1:mode===2?.2:.07);o.scale.setScalar(size);
+    if(mode===1)o.rotation.set(0,0,0);else o.rotation.set(t/900+i,t/1100+i,0);
+  });
+}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{setMode(i);if(still){arrange(0,true);props.forEach((o,k)=>o.scale.setScalar(k===i?1:.001));trend.visible=i===1;r.render(scene,cam)}}));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.72;floor.receiveShadow=true;scene.add(floor);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,wave=0,seen=true;
+function size(){r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.setViewOffset(c.clientWidth,c.clientHeight,0,-40,c.clientWidth,c.clientHeight);r.render(scene,cam)}
+stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5});
+stage.addEventListener('pointerleave',()=>tx=ty=0);
+stage.addEventListener('click',()=>{wave=1;if(still){wings[1].rotation.z=2.2;r.render(scene,cam)}hop=1});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
+addEventListener('resize',size);arrange(0,true);size();
+if(!still)r.setAnimationLoop(t=>{
+  if(!seen)return;
+  if(dragX===null)spin*=.95;pet.rotation.y+=(tx*.6+spin-pet.rotation.y)*.1;pet.rotation.x+=(ty*.3-pet.rotation.x)*.07;
+  act(t);
+  const blink=t%3800<130?.1:1;eyes.forEach((e,i)=>{const big=mode===0&&i===1?1.8:1;e.scale.x=big;e.scale.y=big*blink});
+  if(t-since>4500){setMode((mode+1)%3);if(mode===2)wave=1}
+  arrange(t);rings[0].rotation.z=t/1800;rings[1].rotation.z=-t/2600;
+  r.render(scene,cam);
+});
+})();
+</script>
 </body>
 </html>
