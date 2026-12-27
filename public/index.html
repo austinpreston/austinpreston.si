@@ -7,9 +7,9 @@
 <meta name="description" content="Personal site of Austin Preston, a builder in Ottawa studying computer science. It shows projects and current roles, with a 3D penguin-panda that hops down the page as you scroll.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27%231b1d26%27%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%2715%27%20r%3D%2711%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2715%27%20r%3D%2711%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2735%27%20r%3D%2727%27%20fill%3D%27%23fff%27%20stroke%3D%27%231b1d26%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27%231b1d26%27%3E%3Cellipse%20cx%3D%2721%27%20cy%3D%2731%27%20rx%3D%278%27%20ry%3D%2710%27%20transform%3D%27rotate%2835%2021%2031%29%27/%3E%3Cellipse%20cx%3D%2743%27%20cy%3D%2731%27%20rx%3D%278%27%20ry%3D%2710%27%20transform%3D%27rotate%28-35%2043%2031%29%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23fff%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2730%27%20r%3D%273.5%27/%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%2730%27%20r%3D%273.5%27/%3E%3C/g%3E%3Cpath%20d%3D%27M23%2041h18L32%2054z%27%20fill%3D%27%23ff9f1c%27/%3E%3C/svg%3E">
 <style>
-:root{--bg:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--soft:#6e6e73;--link:#0066cc;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--tile:#161617;--ink:#f5f5f7;--soft:#a1a1a6;--link:#2997ff;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#000;--tile:#161617;--ink:#f5f5f7;--soft:#a1a1a6;--link:#2997ff;color-scheme:dark}
+:root{--bg:#fff;--tile:#f5f5f7;--ink:#0a0a0a;--soft:#6e6e73;--link:#0f52ba;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--tile:#161617;--ink:#fff;--soft:#a1a1a6;--link:#6c9bea;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--tile:#161617;--ink:#fff;--soft:#a1a1a6;--link:#6c9bea;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 body{background:var(--bg);color:var(--ink);font:19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -23,8 +23,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{text-align:center;padding-top:112px}
 h1{font-size:clamp(2.7rem,8vw,5.5rem);max-width:12ch;margin:0 auto 24px}
 header p{max-width:36em;margin:0 auto;color:var(--soft);font-size:clamp(1.1rem,2.2vw,1.4rem)}
-.btn{display:inline-block;margin-top:32px;padding:12px 26px;border-radius:99px;background:#0071e3;color:#fff;font-size:17px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.btn:hover{background:#0077ed;transform:scale(1.04);text-decoration:none}
+.btn{display:inline-block;margin-top:32px;padding:12px 26px;border-radius:99px;background:#0f52ba;color:#fff;font-size:17px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn:hover{background:#0a3f92;transform:scale(1.04);text-decoration:none}
 .stage{margin-top:72px;height:clamp(340px,52vw,560px);border-radius:32px;background:#000;border:1px solid #222;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 section{padding-top:160px}
@@ -82,11 +82,11 @@ header{padding-top:72px}section{padding-top:72px}footer.w{padding-block:72px 64p
 <h1>I build for impact, led by curiosity.</h1>
 <p>I’m Austin, based in Ottawa and studying computer science at Carleton University. I bring relentless curiosity to your problem, build software your team won’t want to work without, and show people why it matters. Think forward deployed engineer with a founder’s drive.</p>
 <a class="btn" href="mailto:contact@austinpreston.si">Start a conversation</a>
-<div class="perch" data-mode="0"></div>
+<div class="perch" data-mode="4"></div>
 </header>
 <main class="w">
 <section id="work">
-<div class="row"><div><h2>Things I’ve built</h2><p class="say">Then I build what solves it.</p></div><div class="perch" data-mode="1"></div></div>
+<div class="row"><div><h2>Things I’ve built</h2></div><div class="perch" data-mode="1"></div></div>
 <div class="g">
 <div>
 <h3><a href="https://github.com/austinpreston/ExamRaven">ExamRaven</a></h3>
@@ -101,15 +101,15 @@ header{padding-top:72px}section{padding-top:72px}footer.w{padding-block:72px 64p
 </div>
 </section>
 <section id="now">
-<div class="row flip"><div><h2>What I’m working on</h2><p class="say">Protecting insurers, growing shops.</p></div><div class="perch" data-mode="3"></div></div>
+<div class="row flip"><div><h2>What I’m working on</h2></div><div class="perch" data-mode="3"></div></div>
 <div class="g">
 <div><h3 class="role"><a href="https://www.ariaadvisory.ca/">Aria Advisory</a><small>Montreal</small></h3><p><b>Insurtech Product Architect Intern</b></p><p>Building the insurance platform that simulates claims and risk for P&amp;C insurers, working with actuaries to turn their statistical models into reliable infrastructure.</p></div>
-<div><h3 class="role"><a href="https://www.baysly.com/">Baysly</a><small>San Francisco</small></h3><p><b>Customer Success Manager</b></p><p>Digging into how each e-commerce team works, then showing them how Baysly’s behavioral intelligence turns shopper habits into their next smart move.</p></div>
+<div><h3 class="role"><a href="https://www.baysly.com/">Baysly</a><small>San Francisco</small></h3><p><b>Customer Success Manager</b></p><p>Helping e-commerce teams integrate Baysly’s behavioral intelligence layer, working across onboarding, product and operations to turn more shoppers into buyers.</p></div>
 </div>
 </section>
 </main>
 <footer id="contact" class="w">
-<div class="row"><div><h2>Have a problem worth solving?</h2><p class="say">Then I show why it matters.</p></div><div class="perch" data-mode="2"></div></div>
+<div class="row"><div><h2>Have a problem worth solving?</h2></div><div class="perch" data-mode="0"></div></div>
 <a class="mail" href="mailto:contact@austinpreston.si">contact@austinpreston.si</a>
 <p><a href="https://github.com/austinpreston">GitHub</a><a href="https://www.linkedin.com/in/austintpreston">LinkedIn</a><a href="https://x.com/ap_austin">X (Twitter)</a></p>
 </footer>
@@ -124,7 +124,7 @@ document.documentElement.classList.add('js');
 r.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,1,4000),rig=new THREE.Group(),pet=new THREE.Group();
 cam.position.z=2000;rig.add(pet);scene.add(rig,new THREE.HemisphereLight(0xffffff,0x6b86b0,.85));
-for(const [col,x,z,i] of [[0xffffff,3,5,.55],[0x6fa8ff,-6,-2,.9],[0xff7fb4,6,-2,.7]]){const l=new THREE.DirectionalLight(col,i);l.position.set(x,3,z);scene.add(l)}
+for(const [col,x,z,i] of [[0xffffff,3,5,.55],[0x6fa8ff,-6,-2,.9],[0x2f6fe0,6,-2,.7]]){const l=new THREE.DirectionalLight(col,i);l.position.set(x,3,z);scene.add(l)}
 const mat=col=>new THREE.MeshStandardMaterial({color:col,roughness:.6});
 const black=mat(0x1b1d26),white=mat(0xfafafa),orange=mat(0xff9f1c),ball=new THREE.SphereGeometry(1,48,32);
 function add(m,x,y,z,sx,sy=sx,sz=sx,parent=pet){const o=new THREE.Mesh(ball,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
@@ -141,7 +141,7 @@ for(const k of [-1,1]){
   add(orange,k*.5,-1.55,.4,.42,.15,.55);
 }
 const beak=new THREE.Mesh(new THREE.ConeGeometry(.22,.4,32),orange);beak.position.set(0,.93,1.08);beak.rotation.x=Math.PI/2;beak.scale.z=.7;pet.add(beak);
-const glow=new THREE.MeshBasicMaterial({color:0x58e1ff});
+const glow=new THREE.MeshBasicMaterial({color:0x8fb8ff});
 function torus(rad,tube,arc,m,parent){const o=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,12,96,arc),m);parent.add(o);return o}
 const blockMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}),geo=new THREE.BoxGeometry(.2,.2,.2);
 const bars=[];[3,4,5,6,8,9,11,12].forEach((n,col)=>{for(let row=0;row<n;row++)bars.push([(col-3.5)*.52,-1.5+row*.28,-1.6])});
@@ -169,7 +169,7 @@ add(glow,0,.36,.39,.09,.09,.02,laptop);
 // megaphone: narrow end at the beak, bell pointing out to the side
 const horn=new THREE.Group(),aimAt=new THREE.Vector3(.75,-.05,.66).normalize();head.add(horn);
 horn.position.set(0,.22,1.26).addScaledVector(aimAt,.38);horn.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),aimAt);
-mesh(new THREE.CylinderGeometry(.09,.38,.75,32,1,true),new THREE.MeshStandardMaterial({color:0xffc53d,side:THREE.DoubleSide}),horn);
+mesh(new THREE.CylinderGeometry(.09,.38,.75,32,1,true),new THREE.MeshStandardMaterial({color:0x0f52ba,side:THREE.DoubleSide}),horn);
 const sound=[0,1,2].map(()=>{const o=torus(.3,.022,Math.PI*2,new THREE.MeshBasicMaterial({color:0xffe29a,transparent:true}),horn);o.rotation.x=Math.PI/2;return o});
 const kit=new THREE.Group();pet.add(kit);
 const shape=new THREE.Shape();shape.moveTo(0,.5);shape.quadraticCurveTo(.2,.38,.42,.38);shape.quadraticCurveTo(.42,-.2,0,-.5);shape.quadraticCurveTo(-.42,-.2,-.42,.38);shape.quadraticCurveTo(-.2,.38,0,.5);
@@ -183,6 +183,9 @@ const props=[glass,laptop,horn,kit];props.forEach((o,i)=>o.scale.setScalar(i?0.0
 const trend=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([3,4,5,6,8,9,11,12].map((n,c)=>new THREE.Vector3((c-3.5)*.52,-1.5+n*.28,-1.55))),64,.04,8),glow,rig);
 let drawn=0;
 
+const cloth=mat(0x0f52ba);
+const eyeX=eyes.map(o=>o.position.x);let seenAt=0;
+const wake=()=>seenAt=performance.now();['pointermove','pointerdown','scroll','keydown'].forEach(n=>addEventListener(n,wake,{passive:true}));
 const perches=[...document.querySelectorAll('.perch')],ease=(o,k,v,a=.1)=>o[k]+=(v-o[k])*a;
 let W,H,u,mode=0,active=null,hopFrom={x:0,y:0},at=null,start=-1e4,flip=0,yaw=0,mx=0,my=0;
 function size(){W=c.clientWidth;H=c.clientHeight;r.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();u=W<700?34:44}
@@ -202,23 +205,27 @@ function frame(t){
   pet.scale.set(1-air*.08,1+air*.14,1-air*.08);
   yaw+=(mx*.7-yaw)*.1;pet.rotation.y=yaw+flip;pet.rotation.z=(to.x-from.x>0?-1:1)*air*.35;
   const R=wings[1].rotation,L=wings[0].rotation,type=mode===1?Math.sin(t/70)*.12:0,flap=air*1.6;
-  ease(R,'z',[.9,.2,.6,1][mode]+flap);ease(L,'z',[-.5,-.2,-2.3+Math.sin(t/160)*.4,-1][mode]-flap);
-  ease(R,'x',[-2.1,-.95+type,-2.2,0][mode]);ease(L,'x',mode===1?-.95-type:0);
+  ease(R,'z',[.9,.2,.6,1,2.4+Math.sin(t/140)*.4,.6][mode]+flap);ease(L,'z',[-.5,-.2,-2.3+Math.sin(t/160)*.4,-1,-.5,-.5][mode]-flap);
+  ease(R,'x',[-2.1,-.95+type,-2.2,0,0,0][mode]);ease(L,'x',mode===1?-.95-type:0);
   ease(head.rotation,'y',mx*.6);ease(head.rotation,'x',my*.35);ease(head.rotation,'z',mode===0?-.18:0);
   props.forEach((o,i)=>o.scale.setScalar(o.scale.x+((i===mode&&k>.7?1:.001)-o.scale.x)*(still?1:.15)));
   const blink=!still&&t%3800<130?.1:1;eyes.forEach((o,i)=>{const big=mode===0&&i===1?1.8:1;o.scale.x=big;o.scale.y=big*blink});
   sound.forEach((o,i)=>{const f=(t/900+i/3)%1;o.position.y=-.45-f*.8;o.scale.setScalar(.8+f);o.material.opacity=1-f});
   drawn=mode===1?Math.min(1,drawn+.008):0;trend.visible=drawn>.3&&k===1;trend.geometry.setDrawRange(0,Math.floor(Math.max(0,drawn-.3)/.7*64)*48);
-  tint.set([0xa78bfa,0x4da3ff,0xffb340,0xa78bfa][mode]);blockMat.color.lerp(tint,.08);blockMat.emissive.copy(blockMat.color).multiplyScalar(.45);
+  tint.set([0xa78bfa,0x4da3ff,0xffb340,0xa78bfa,0xa78bfa,0xa78bfa][mode]);blockMat.color.lerp(tint,.08);blockMat.emissive.copy(blockMat.color).multiplyScalar(.45);
   blocks.forEach((o,i)=>{
-    let s=k<1?0:1;const icons=mode!==1,set=sets[mode];
+    let s=k<1?0:1;const icons=mode!==1,set=sets[mode]||sets[0];
     o.material=icons?hidden:blockMat;o.children[0].visible=icons;if(icons)o.children[0].material=set[i%set.length];
     if(mode===1)goal.set(bars[i][0]*.9,bars[i][1],bars[i][2]);
     else if(mode===2){const f=(t/2200+(i%3)/3)%1,a=Math.floor(i/3)/20*Math.PI*2;goal.set(Math.cos(a)*(1.4+f*1.2),.6+Math.sin(a)*(1+f*.7),-.8);s*=i%3<2&&i%2?1.1-f:0}
     else{const n=Math.floor(i/8),a=n/8*Math.PI*2+t/2400;goal.set(Math.cos(a)*2.3,.5+Math.sin(a*2+t/800)*.35+Math.sin(a)*.9,Math.sin(a)*.8);s*=i%8?0:1}
+    if(mode>=4)s=0;
     o.position.lerp(goal,still?1:.12);o.scale.setScalar(o.scale.x+(s-o.scale.x)*(still?1:.15));
     if(mode===1)o.rotation.set(0,0,0);else o.rotation.set(t/900+i,t/1100+i,0);
   });
+  const dozing=!still&&t-seenAt>12000;
+  eyes.forEach((o,i)=>{o.position.x=eyeX[i]+mx*.04;if(dozing)o.scale.y=.12});
+  if(dozing)head.rotation.x+=(.3+Math.sin(t/900)*.05-head.rotation.x)*.2;
   r.render(scene,cam);
 }
 addEventListener('resize',()=>{size();if(still)frame(1e4)});
